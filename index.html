@@ -4,7 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
-<title>Aspect Ratio Calculator</title>
+<title>アスペクト比計算ツール｜解像度・比率の自動変換（動画編集・デザイン向け）</title>
+<meta name="description" content="幅・高さを入れるだけでアスペクト比（16:9・9:16・4:5・1:1・2.39:1など）を自動計算。比率を固定した解像度の変換、Full HD・4K・YouTubeショート・TikTok・Instagram向けプリセット、プレビュー、ワンクリックコピーに対応した無料ツールです。">
+<meta name="keywords" content="アスペクト比 計算,解像度 計算,比率 計算,16:9,9:16,4:5,動画編集,YouTube ショート 解像度,Instagram 解像度,TikTok 解像度">
+<link rel="canonical" href="https://hrbysyt.github.io/aspect-ratio-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アスペクト比計算ツール｜解像度・比率の自動変換">
+<meta property="og:description" content="幅・高さからアスペクト比を自動計算。比率を固定した解像度変換、SNS向けプリセット付き。動画編集・デザイン向けの無料ツール。">
+<meta property="og:url" content="https://hrbysyt.github.io/aspect-ratio-calculator/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "アスペクト比計算ツール",
+  "url": "https://hrbysyt.github.io/aspect-ratio-calculator/",
+  "description": "幅・高さからアスペクト比を自動計算し、比率を固定したまま解像度を変換できる動画編集・デザイン向けツール。",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ja",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+}
+</script>
 <style>
   :root {
     --bg: #0b0b0d;
@@ -233,13 +255,39 @@
     .copy-btn span { display: none; }
     .copy-btn { padding: 0 14px; }
   }
+  /* ---------- Guide (SEO text) ---------- */
+  .guide { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  .guide h2 { color: var(--text); font-size: 17px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.01em; }
+  .guide h3 { color: var(--text); font-size: 14px; font-weight: 600; margin: 18px 0 4px; }
+  .guide p { margin: 0 0 10px; }
+  .guide section + section { margin-top: 36px; }
+  .guide .lead { font-size: 13px; margin-bottom: 14px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .guide table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  .guide th, .guide td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .guide th { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--faint); background: var(--surface); }
+  .guide td:first-child { color: var(--text); white-space: normal; }
+  .guide td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .guide tbody tr:last-child td { border-bottom: none; }
+  .guide tbody tr { cursor: pointer; transition: background .12s; }
+  .guide tbody tr:hover { background: var(--surface-2); }
+  .guide tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .guide ol { margin: 0; padding-left: 1.3em; }
+  .guide li { margin-bottom: 8px; }
+  .guide li b, .guide p b { color: var(--text); font-weight: 500; }
+  .guide code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+  .guide-cols { display: grid; gap: 36px; margin-top: 36px; }
+  .guide .guide-cols section { margin-top: 0; }
+  @media (min-width: 820px) { .guide-cols { grid-template-columns: 1fr 1fr; } }
+  footer { margin-top: 40px; font-size: 12px; color: var(--faint); text-align: center; }
+
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>Aspect Ratio<span>解像度・アスペクト比 計算</span></h1>
+    <h1>アスペクト比計算ツール<span>解像度・比率の自動変換</span></h1>
     <div class="kbd-hint">入力欄で ↑↓ キーで ±1 / Shift で ±10</div>
   </header>
 
@@ -346,6 +394,57 @@
       </section>
     </div>
   </div>
+
+  <article class="guide">
+    <section>
+      <h2>よく使われる解像度・アスペクト比一覧表（YouTube・ショート動画・インスタ等）</h2>
+      <p class="lead">行をタップすると、その解像度が上の計算ツールに入ります。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>用途</th><th>解像度（幅×高さ）</th><th>アスペクト比</th><th>向き</th></tr></thead>
+          <tbody id="refTable">
+            <tr data-w="1920" data-h="1080" tabindex="0"><td>YouTube 横動画（フルHD / 1080p）</td><td class="num">1920 × 1080</td><td class="num">16:9</td><td>横長</td></tr>
+            <tr data-w="3840" data-h="2160" tabindex="0"><td>YouTube 4K（UHD / 2160p）</td><td class="num">3840 × 2160</td><td class="num">16:9</td><td>横長</td></tr>
+            <tr data-w="1280" data-h="720" tabindex="0"><td>HD（720p）・YouTube サムネイル</td><td class="num">1280 × 720</td><td class="num">16:9</td><td>横長</td></tr>
+            <tr data-w="1080" data-h="1920" tabindex="0"><td>YouTube ショート・TikTok・Instagram リール／ストーリーズ</td><td class="num">1080 × 1920</td><td class="num">9:16</td><td>縦長</td></tr>
+            <tr data-w="1080" data-h="1350" tabindex="0"><td>Instagram フィード（縦長投稿）</td><td class="num">1080 × 1350</td><td class="num">4:5</td><td>縦長</td></tr>
+            <tr data-w="1080" data-h="1080" tabindex="0"><td>Instagram フィード（正方形）</td><td class="num">1080 × 1080</td><td class="num">1:1</td><td>正方形</td></tr>
+            <tr data-w="1080" data-h="566" tabindex="0"><td>Instagram フィード（横長投稿）</td><td class="num">1080 × 566</td><td class="num">約 1.91:1</td><td>横長</td></tr>
+            <tr data-w="1440" data-h="1080" tabindex="0"><td>4:3（旧テレビ・プレゼン資料）</td><td class="num">1440 × 1080</td><td class="num">4:3</td><td>横長</td></tr>
+            <tr data-w="4096" data-h="2160" tabindex="0"><td>DCI 4K（映画・シネマカメラ）</td><td class="num">4096 × 2160</td><td class="num">約 1.90:1</td><td>横長</td></tr>
+            <tr data-w="3840" data-h="1607" tabindex="0"><td>シネマスコープ（シネスコ）</td><td class="num">3840 × 1607</td><td class="num">2.39:1</td><td>横長</td></tr>
+            <tr data-w="2560" data-h="1080" tabindex="0"><td>ウルトラワイド（21:9 モニター）</td><td class="num">2560 × 1080</td><td class="num">約 21:9</td><td>横長</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead" style="margin-top:10px">※ 各 SNS の推奨サイズは仕様変更されることがあります。投稿前に各サービスの最新ガイドラインもご確認ください。</p>
+    </section>
+
+    <div class="guide-cols">
+      <section>
+        <h2>アスペクト比計算ツールの使い方</h2>
+        <ol>
+          <li><b>比率を保ったまま解像度を変える</b>：鍵アイコンを ON にして幅か高さを入力すると、もう片方が自動で計算されます。割り切れない場合は四捨五入した値を表示し、正確な値も小さく表示します。</li>
+          <li><b>解像度からアスペクト比を調べる</b>：鍵アイコンを OFF にして幅と高さを入力すると、最大公約数で約分した正確なアスペクト比（例：1920×1080 → 16:9）が表示されます。</li>
+          <li><b>プリセットで一発入力</b>：Full HD・4K・ショート動画・Instagram 4:5・正方形・シネマ 2.39:1 をワンタップで呼び出せます。</li>
+          <li><b>結果をコピー</b>：「コピー」ボタンで <code>1920 x 1080</code> 形式の文字列をコピーできます。<code>1920x1080</code> や ffmpeg 用の <code>scale=1920:1080</code> 形式にも切り替えられます。</li>
+          <li><b>縦横の入れ替え</b>：矢印ボタンで横動画⇔縦動画のサイズをすぐに切り替えられます。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>アスペクト比の基礎知識</h2>
+        <h3>アスペクト比とは？</h3>
+        <p>画面や画像の「幅：高さ」の比率のことです。1920×1080 の場合、両方を最大公約数 120 で割ると <b>16:9</b> になります。</p>
+        <h3>解像度の計算方法</h3>
+        <p>比率を固定して高さを求めるときは「高さ = 幅 × 比率の高さ ÷ 比率の幅」で計算します。例：幅 1280 の 16:9 → 1280 × 9 ÷ 16 = <b>720</b>。</p>
+        <h3>動画では偶数の解像度がおすすめ</h3>
+        <p>H.264 / H.265 などのコーデックは、幅・高さが奇数だとエンコードできない、または自動で補正されることがあります。このツールでは奇数になった場合に警告を表示します。</p>
+      </section>
+    </div>
+  </article>
+
+  <footer>アスペクト比計算ツール — 動画編集・デザイン向けの解像度・比率計算</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -367,7 +466,7 @@
   const NAMED = [
     [16/9, '16:9'], [9/16, '9:16'], [4/3, '4:3'], [3/4, '3:4'], [1, '1:1'],
     [4/5, '4:5'], [5/4, '5:4'], [3/2, '3:2'], [2/3, '2:3'], [21/9, '21:9'],
-    [2.39, '2.39:1 シネスコ'], [2.35, '2.35:1'], [1.85, '1.85:1 ビスタ'], [2, '2:1'], [256/135, 'DCI 4K']
+    [2.39, '2.39:1 シネスコ'], [2.35, '2.35:1'], [1.85, '1.85:1 ビスタ'], [2, '2:1'], [256/135, 'DCI 4K'], [1.91, '1.91:1'], [64/27, '21:9 ウルトラワイド']
   ];
 
   const FORMATS = [
@@ -618,6 +717,19 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
   }
+
+  // Reference table rows → apply to calculator
+  $('refTable').querySelectorAll('tr').forEach(tr => {
+    const apply = () => {
+      state.w = +tr.dataset.w; state.h = +tr.dataset.h;
+      ratioFromDims();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast(`${state.w} × ${state.h} を入力しました`);
+    };
+    tr.addEventListener('click', apply);
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(); } });
+  });
 
   new ResizeObserver(layoutFrame).observe($('stage'));
   render();
