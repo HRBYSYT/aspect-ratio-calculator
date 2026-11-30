@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>YouTubeショートの最適な解像度と書き出し設定【2026年版】｜RatioKit</title>
+<meta name="description" content="YouTubeショートの推奨解像度は1080×1920（9:16）。フレームレート・ビットレート・コーデックなどの書き出し設定、文字が隠れないセーフゾーン、DaVinci Resolve・Premiere Pro・CapCutでの設定方法、よくある失敗までまとめて解説します。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/youtube-shorts-resolution/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="YouTubeショートの最適な解像度と書き出し設定【2026年版】">
+<meta property="og:description" content="推奨解像度は1080×1920（9:16）。書き出し設定・セーフゾーン・編集ソフト別の設定方法を解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/youtube-shorts-resolution/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "YouTubeショートの最適な解像度と書き出し設定【2026年版】",
+      "description": "YouTubeショートの推奨解像度・書き出し設定・セーフゾーン・編集ソフト別の設定方法を解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/youtube-shorts-resolution/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "YouTubeショートの最適な解像度と書き出し設定" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>YouTubeショートの解像度</li>
+  </ol>
+
+  <article>
+    <h1>YouTubeショートの最適な解像度と書き出し設定【2026年版】</h1>
+    <p class="meta">公開日：2026年11月30日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>解像度は <strong>1080 × 1920（縦長 9:16）</strong>が基本です。</li>
+        <li>書き出しは <strong>MP4（H.264）</strong>、フレームレートは<strong>撮影時と同じ</strong>（30fps か 60fps が一般的）にします。</li>
+        <li>長さは<strong>3分以内</strong>、画面は<strong>縦長か正方形</strong>であることがショートの条件です。</li>
+        <li>文字やテロップは、画面の<strong>下側と右端を避けて</strong>配置します。</li>
+      </ul>
+    </div>
+
+    <p>YouTube ショートは、スマホの画面いっぱいに表示される縦型の短い動画です。せっかく作った動画も、解像度や書き出し設定を間違えると、黒い帯が付いたり、画質が落ちたり、ショートとして扱われなかったりします。この記事では、ショート用の動画を作るときの設定を、編集ソフト別の手順も含めてまとめます。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#settings">推奨設定の一覧</a></li>
+        <li><a href="#conditions">ショートとして扱われる条件</a></li>
+        <li><a href="#why1080">なぜ 1080 × 1920 なのか</a></li>
+        <li><a href="#quality">もっと高画質にしたいとき</a></li>
+        <li><a href="#safezone">文字が隠れないセーフゾーン</a></li>
+        <li><a href="#software">編集ソフト別の設定方法</a></li>
+        <li><a href="#mistakes">よくある失敗</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="settings">推奨設定の一覧</h2>
+    <p>まずは、迷ったらこの通りに設定すれば問題ない値です。ビットレートは YouTube がアップロード用に公開している推奨値をもとにしています。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>推奨値</th></tr></thead>
+        <tbody>
+          <tr><td>解像度</td><td><b>1080 × 1920</b>（高画質にするなら 2160 × 3840）</td></tr>
+          <tr><td>アスペクト比</td><td>9:16（縦長）。1:1 の正方形も可</td></tr>
+          <tr><td>フレームレート</td><td>撮影時と同じ値（24 / 30 / 60fps など）</td></tr>
+          <tr><td>ファイル形式</td><td>MP4</td></tr>
+          <tr><td>映像コーデック</td><td>H.264</td></tr>
+          <tr><td>ビットレート（1080p）</td><td>30fps 以下：約 8 Mbps ／ 60fps：約 12 Mbps</td></tr>
+          <tr><td>ビットレート（4K）</td><td>30fps 以下：35〜45 Mbps ／ 60fps：53〜68 Mbps</td></tr>
+          <tr><td>音声</td><td>AAC、48kHz、ステレオ</td></tr>
+          <tr><td>長さ</td><td>3分以内</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ビットレートは「これ以上にすると画質が良くなる」という上限ではなく、「最低でもこのくらいあれば十分」という目安です。編集ソフトで迷ったら、少し高めにしておけば問題ありません。</p>
+
+    <h2 id="conditions">ショートとして扱われる条件</h2>
+    <p>YouTube にアップロードした動画は、次の2つを満たすと自動でショートとして扱われます。専用の設定やハッシュタグは必須ではありません。</p>
+    <ul>
+      <li><strong>縦長（9:16 など）または正方形（1:1）であること</strong></li>
+      <li><strong>長さが3分以内であること</strong>（2024年10月に、それまでの60秒から延長されました）</li>
+    </ul>
+    <p>横長の 16:9 の動画は、短くても通常の動画として扱われます。横で撮った素材をショートにしたい場合は、編集ソフトで縦長のタイムラインを作り、そこに配置し直す必要があります。</p>
+    <div class="note">ショートの仕様は変更されることがあります。この記事は2026年11月時点の情報です。最新の条件は YouTube ヘルプでも確認してください。</div>
+
+    <h2 id="why1080">なぜ 1080 × 1920 なのか</h2>
+    <p>スマホの画面はほとんどが縦長で、比率はおおよそ 9:16 かそれより細長い形です。9:16 で作っておけば、ほとんどのスマホで上下左右に余白なく表示されます。</p>
+    <p>9:16 のサイズはいくつもありますが、1080 × 1920 は横動画で一般的なフルHD（1920 × 1080）を縦にしたものです。スマホのカメラも編集ソフトもこのサイズに標準で対応しているので、扱いやすく、画質と容量のバランスも良い解像度です。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>9:16 の解像度</th><th>呼び方</th><th>使いどころ</th></tr></thead>
+        <tbody>
+          <tr><td class="num">720 × 1280</td><td>HD</td><td>容量を抑えたいとき。ショートには少し粗い</td></tr>
+          <tr><td class="num">1080 × 1920</td><td>フルHD</td><td><b>標準。迷ったらこれ</b></td></tr>
+          <tr><td class="num">1440 × 2560</td><td>QHD（2K）</td><td>少し画質を上げたいとき</td></tr>
+          <tr><td class="num">2160 × 3840</td><td>4K</td><td>4K で撮影した素材をそのまま活かすとき</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta">
+      <p>9:16 の解像度をすぐに計算<small>幅か高さを入れるだけで、もう片方を自動で計算します</small></p>
+      <a href="/?w=1080&amp;h=1920">1080 × 1920 で開く</a>
+    </div>
+
+    <h2 id="quality">もっと高画質にしたいとき</h2>
+    <p>YouTube はアップロードされた動画を再圧縮するため、元の動画よりも画質は少し落ちます。少しでもきれいに見せたいときは、次の方法があります。</p>
+    <ul>
+      <li><strong>4K（2160 × 3840）で撮影・書き出しする</strong>：4K で撮った素材は、4K のまま書き出すと細部が残りやすくなります。</li>
+      <li><strong>ビットレートを推奨値より少し上げる</strong>：書き出しの時点で画質が落ちるのを防げます。</li>
+      <li><strong>何度も書き出し直さない</strong>：書き出した動画をもう一度編集して書き出すと、そのたびに画質が落ちます。</li>
+    </ul>
+    <p>一方で、フルHD で撮った素材を 4K に引き伸ばして書き出しても、元の素材にない細部は増えません。ファイルが大きくなりアップロードに時間がかかるだけのことも多いので、まずは撮影した解像度のまま書き出すのがおすすめです。</p>
+
+    <h2 id="safezone">文字が隠れないセーフゾーン</h2>
+    <p>ショートの再生画面では、動画の上に YouTube のボタンや文字が重なって表示されます。特に<strong>下側</strong>にはタイトル・チャンネル名・説明文が、<strong>右端</strong>には高評価・コメント・共有などのボタンが並びます。テロップや大事な被写体がここにかかると隠れてしまいます。</p>
+    <figure class="figure">
+      <svg viewBox="0 0 180 320" role="img" aria-label="9:16 画面のセーフゾーンの目安">
+        <defs><clipPath id="scr"><rect x="1" y="1" width="178" height="318" rx="10"/></clipPath></defs>
+        <rect x="1" y="1" width="178" height="318" rx="10" fill="#141417"/>
+        <g clip-path="url(#scr)" fill="rgba(255,159,10,.22)">
+          <rect x="0" y="0" width="180" height="41"/>
+          <rect x="0" y="250" width="180" height="70"/>
+          <rect x="153" y="41" width="27" height="209"/>
+        </g>
+        <rect x="1" y="1" width="178" height="318" rx="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        <rect x="14" y="48" width="132" height="196" rx="6" fill="rgba(10,132,255,.14)" stroke="#0a84ff" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="80" y="150" fill="#f2f2f5" font-size="13" text-anchor="middle" font-family="sans-serif">安全</text>
+        <circle cx="166" cy="140" r="6" fill="rgba(255,255,255,.35)"/><circle cx="166" cy="165" r="6" fill="rgba(255,255,255,.35)"/><circle cx="166" cy="190" r="6" fill="rgba(255,255,255,.35)"/><circle cx="166" cy="215" r="6" fill="rgba(255,255,255,.35)"/>
+        <rect x="12" y="268" width="90" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="12" y="284" width="120" height="7" rx="3.5" fill="rgba(255,255,255,.25)"/>
+      </svg>
+      <figcaption>
+        <p><span class="legend" style="background:rgba(255,159,10,.5)"></span>ボタンや文字が重なりやすい範囲</p>
+        <p><span class="legend" style="background:#0a84ff"></span>テロップや顔を置いても安全な範囲</p>
+        <p>1080 × 1920 の場合の目安は、<strong>上 約250px・下 約400px・右 約150px</strong> を避けることです。表示はスマホの機種やアプリのバージョンで変わるため、余裕を持たせておくと安心です。</p>
+      </figcaption>
+    </figure>
+    <p>テロップは画面の中央から少し上あたりに置くのが無難です。書き出す前に、スマホで実際に表示されたときの見え方をプレビューで確認しておくと失敗を防げます。</p>
+
+    <h2 id="software">編集ソフト別の設定方法</h2>
+    <p>メニューの名前はバージョンによって少し違うことがあります。</p>
+
+    <h3>DaVinci Resolve</h3>
+    <ol>
+      <li>画面右下の歯車アイコンから「プロジェクト設定」を開きます。</li>
+      <li>「マスター設定」の「タイムライン解像度」で「カスタム」を選び、<code>1080 × 1920</code> と入力します。</li>
+      <li>横動画と同じプロジェクトで作る場合は、メディアプールでタイムラインを右クリックし、「タイムライン」→「タイムライン設定」から「プロジェクト設定を使用」のチェックを外すと、そのタイムラインだけ縦長にできます。</li>
+      <li>書き出しは「デリバー」ページで、フォーマット <code>MP4</code>、コーデック <code>H.264</code>、解像度が <code>1080 × 1920</code> になっていることを確認します。</li>
+    </ol>
+
+    <h3>Adobe Premiere Pro</h3>
+    <ol>
+      <li>新規シーケンスを作り、「設定」タブでフレームサイズを 横 <code>1080</code> ／ 縦 <code>1920</code> にします。</li>
+      <li>横動画をもとに作る場合は、「シーケンス」メニューの「シーケンスをオートリフレーム」を使うと、被写体を追いかけながら縦長に切り抜けます。</li>
+      <li>書き出しでは形式を <code>H.264</code> にし、解像度がシーケンスと同じ 1080 × 1920 になっていることを確認します。</li>
+    </ol>
+
+    <h3>CapCut</h3>
+    <ol>
+      <li>編集画面の「比率」から <code>9:16</code> を選びます。</li>
+      <li>書き出し（エクスポート）時に、解像度を <code>1080p</code>、フレームレートを撮影時と同じ値（30 か 60）にします。</li>
+    </ol>
+
+    <h2 id="mistakes">よくある失敗</h2>
+    <h3>横動画に黒い帯を付けて縦にしている</h3>
+    <p>16:9 の動画を 9:16 の中にそのまま収めると、上下に大きな黒い帯が入り、画面の大部分が使われません。縦長のタイムラインで、被写体が中央に来るように拡大・切り抜きをしましょう。</p>
+    <h3>幅と高さが逆になっている</h3>
+    <p><code>1920 × 1080</code> と入力すると横長になります。縦長は<strong>幅 1080、高さ 1920</strong> です。書き出し前に設定画面の数字を確認してください。</p>
+    <h3>インスタ用の 4:5 で作ってしまう</h3>
+    <p>Instagram のフィード投稿でよく使う 4:5（1080 × 1350）は、ショートとして投稿すると上下に余白ができます。ショート・TikTok・リールは 9:16 で作ると、そのまま使い回せます。</p>
+    <h3>解像度が奇数になっている</h3>
+    <p>自分で数値を入れて解像度を決めたときに、幅や高さが奇数になると、書き出しに失敗したり勝手にサイズが変わったりすることがあります。解像度は偶数にしておきましょう。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>TikTok や Instagram リールにも同じ動画を使えますか？</summary>
+      <p>使えます。どちらも 9:16（1080 × 1920）が推奨なので、同じ動画を投稿できます。ただし、ボタンなどが重なる位置はアプリごとに少しずつ違うため、文字は中央寄りに置いておくと安心です。</p>
+    </details>
+    <details>
+      <summary>3分を超える縦長動画はどうなりますか？</summary>
+      <p>縦長でも3分を超えると、ショートではなく通常の動画として扱われます。ショートとして出したい場合は3分以内に収めましょう。</p>
+    </details>
+    <details>
+      <summary>ショートのサムネイルは設定できますか？</summary>
+      <p>YouTube アプリからアップロードする場合、動画の中から好きな場面を選んでサムネイルにできます。目を引く場面が選べるように、冒頭や見せ場をはっきり作っておくのがおすすめです。</p>
+    </details>
+    <details>
+      <summary>60fps と 30fps のどちらが良いですか？</summary>
+      <p>動きの速いゲームやスポーツは 60fps の方がなめらかに見えます。トークや解説中心なら 30fps で十分です。撮影したときのフレームレートに合わせて書き出すのが基本です。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>YouTube・Instagram・TikTok 向けのプリセット付き</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="sources">参考</h2>
+    <ul class="sources">
+      <li><a href="https://support.google.com/youtube/answer/1722171?hl=ja" target="_blank" rel="noopener">YouTube ヘルプ：YouTube の推奨アップロード エンコード設定</a></li>
+      <li><a href="https://support.google.com/youtube/answer/10059070?hl=ja" target="_blank" rel="noopener">YouTube ヘルプ：YouTube ショートを使ってみる</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

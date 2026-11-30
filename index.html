@@ -307,6 +307,11 @@
   .guide-cols { display: grid; gap: 36px; margin-top: 36px; }
   .guide .guide-cols section { margin-top: 0; }
   @media (min-width: 820px) { .guide-cols { grid-template-columns: 1fr 1fr; } }
+  .guide .articles { margin-top: 44px; }
+  .article-links { list-style: none; margin: 10px 0 8px; padding: 0; display: grid; gap: 8px; }
+  .article-links a { display: block; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; transition: border-color .15s, background .15s; }
+  .article-links a:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .guide .lead a { color: var(--accent); text-decoration: none; }
   /* ---------- Footer ---------- */
   .site-footer {
     margin-top: 56px; padding: 24px 0 8px; border-top: 1px solid var(--border);
@@ -510,6 +515,14 @@
         <p>H.264 / H.265 などのコーデックは、幅・高さが奇数だとエンコードできない、または自動で補正されることがあります。このツールでは奇数になった場合に警告を表示します。</p>
       </section>
     </div>
+
+    <section class="articles">
+      <h2>解説記事</h2>
+      <ul class="article-links">
+        <li><a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定</a></li>
+      </ul>
+      <p class="lead"><a href="/articles/">記事一覧を見る →</a></p>
+    </section>
   </article>
 
   <footer class="site-footer">
@@ -907,6 +920,19 @@
     tr.addEventListener('click', apply);
     tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(); } });
   });
+
+  // URL パラメータ（例：?w=1080&h=1920）で初期値を指定 — 解説記事からのリンク用
+  const qs = new URLSearchParams(location.search);
+  const qw = parse(qs.get('w')), qh = parse(qs.get('h'));
+  if (qw && qh) { state.w = Math.round(qw); state.h = Math.round(qh); ratioFromDims(); }
+
+  // #privacy / #disclaimer で該当モーダルを開く — 記事ページのフッターからのリンク用
+  const HASH_MODAL = { '#privacy': 'privacyModal', '#disclaimer': 'disclaimerModal' };
+  if (HASH_MODAL[location.hash]) {
+    $(HASH_MODAL[location.hash]).showModal();
+    document.body.classList.add('modal-open');
+    history.replaceState(null, '', location.pathname + location.search);
+  }
 
   new ResizeObserver(layoutFrame).observe($('stage'));
   render();
