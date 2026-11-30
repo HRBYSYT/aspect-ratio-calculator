@@ -8,9 +8,13 @@
 <meta name="description" content="幅・高さを入れるだけでアスペクト比（16:9・9:16・4:5・1:1・2.39:1など）を自動計算。比率を固定した解像度の変換、Full HD・4K・YouTubeショート・TikTok・Instagram向けプリセット、プレビュー、ワンクリックコピーに対応した無料ツールです。">
 <meta name="keywords" content="アスペクト比 計算,解像度 計算,比率 計算,16:9,9:16,4:5,動画編集,YouTube ショート 解像度,Instagram 解像度,TikTok 解像度">
 <link rel="canonical" href="https://hrbysyt.github.io/aspect-ratio-calculator/">
+<!-- ファビコン（タブのアイコン） -->
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <!-- ========== OGP / SNSシェア設定 ========== -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="アスペクト比計算ツール">
+<meta property="og:site_name" content="RatioKit">
 <meta property="og:title" content="アスペクト比計算ツール｜解像度・比率の自動変換（動画編集・デザイン向け）">
 <meta property="og:description" content="幅・高さからアスペクト比を自動計算。比率を固定した解像度変換、YouTube・ショート動画・Instagram向けプリセット付き。動画編集・デザイン向けの無料ツール。">
 <meta property="og:url" content="https://hrbysyt.github.io/aspect-ratio-calculator/">
@@ -42,7 +46,8 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any",
   "inLanguage": "ja",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "publisher": { "@type": "Organization", "name": "RatioKit" }
 }
 </script>
 <style>
@@ -86,6 +91,11 @@
   h1 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
   h1 span { color: var(--muted); font-weight: 400; margin-left: 8px; font-size: 14px; }
   .kbd-hint { color: var(--faint); font-size: 12px; }
+  @media (max-width: 519px) {
+    h1 span { display: block; margin: 2px 0 0; }
+  }
+  /* キーボードのないタッチ端末では矢印キーのヒントを隠す */
+  @media (hover: none) and (pointer: coarse) { .kbd-hint { display: none; } }
 
   .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 820px) {
@@ -503,7 +513,7 @@
   </article>
 
   <footer class="site-footer">
-    <small>&copy; <span id="year">2026</span> アスペクト比計算ツール</small>
+    <small>&copy; <span id="year">2026</span> RatioKit</small>
     <nav aria-label="サイト情報">
       <button type="button" data-modal="privacyModal">プライバシーポリシー</button>
       <button type="button" data-modal="disclaimerModal">免責事項</button>
@@ -525,6 +535,9 @@
     </button>
   </div>
   <div class="modal-body">
+    <h3>運営者</h3>
+    <p>当サイト「アスペクト比計算ツール」は、RatioKit が運営しています。お問い合わせはページ下部の「お問い合わせ」フォームよりお願いいたします。</p>
+
     <h3>個人情報の利用目的</h3>
     <p>当サイトでは、お問い合わせの際にお名前・メールアドレス等の個人情報をご入力いただく場合があります。取得した個人情報は、お問い合わせへの回答や必要な情報をご連絡するためにのみ利用し、それ以外の目的では利用いたしません。</p>
 
