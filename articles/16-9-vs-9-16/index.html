@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点｜RatioKit</title>
+<meta name="description" content="16:9は横長、9:16は縦長の比率です。それぞれの代表的な解像度（1920×1080・1080×1920など）、YouTube・ショート・TikTokでの使い分け、横動画を縦動画にするときに画質が落ちる理由と対策をわかりやすく解説します。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/16-9-vs-9-16/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点">
+<meta property="og:description" content="16:9と9:16の違い、代表的な解像度、用途別の使い分け、横動画を縦動画にするときの注意点を解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/16-9-vs-9-16/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点",
+      "description": "16:9と9:16の違い、代表的な解像度、用途別の使い分け、横動画を縦動画にするときの注意点を解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/16-9-vs-9-16/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "16:9と9:16の違い" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>16:9と9:16の違い</li>
+  </ol>
+
+  <article>
+    <h1>16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点</h1>
+    <p class="meta">公開日：2026年11月30日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li><strong>16:9 は横長</strong>（テレビ・パソコン・YouTube の通常動画）、<strong>9:16 は縦長</strong>（スマホ・ショート・TikTok・リール）です。</li>
+        <li>数字の順番は「<strong>幅：高さ</strong>」です。前の数字が大きければ横長、後ろが大きければ縦長です。</li>
+        <li>代表的なサイズは、16:9 が <strong>1920 × 1080</strong>、9:16 が <strong>1080 × 1920</strong> です。</li>
+        <li>横動画を縦動画にすると、<strong>画面の約3分の2が切り落とされます</strong>。両方に使うなら撮影の段階から考えておくのが大切です。</li>
+      </ul>
+    </div>
+
+    <p>動画を作っていると必ず出てくる「16:9」と「9:16」。数字が入れ替わっているだけですが、見た目も使いどころもまったく違います。この記事では、2つの違いと使い分け、横動画を縦動画に作り直すときの注意点をわかりやすく解説します。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#basic">16:9 と 9:16 の違い</a></li>
+        <li><a href="#sizes">代表的な解像度</a></li>
+        <li><a href="#use">どちらを使うべき？用途別の使い分け</a></li>
+        <li><a href="#convert">横動画を縦動画にするときの注意点</a></li>
+        <li><a href="#both">横・縦の両方に使いたいときの撮り方</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="basic">16:9 と 9:16 の違い</h2>
+    <p>アスペクト比は「<strong>幅：高さ</strong>」の順で書きます。16:9 は幅が16に対して高さが9なので横に長い長方形、9:16 は幅が9に対して高さが16なので縦に長い長方形です。</p>
+    <figure class="figure">
+      <svg viewBox="0 0 240 150" role="img" aria-label="16:9 と 9:16 の形の比較" style="width:240px">
+        <rect x="4" y="38" width="128" height="72" rx="5" fill="rgba(10,132,255,.14)" stroke="#0a84ff" stroke-width="2"/>
+        <text x="68" y="79" fill="#f2f2f5" font-size="14" text-anchor="middle" font-family="sans-serif">16:9</text>
+        <rect x="160" y="10" width="72" height="128" rx="5" fill="rgba(255,255,255,.06)" stroke="#f2f2f5" stroke-width="2"/>
+        <text x="196" y="79" fill="#f2f2f5" font-size="14" text-anchor="middle" font-family="sans-serif">9:16</text>
+      </svg>
+      <figcaption>
+        <p>同じ大きさの長方形を、横に倒したものが 16:9、縦に立てたものが 9:16 です。</p>
+        <p>比率を小数で表すと、16:9 は約 1.78、9:16 は 0.5625 です。</p>
+      </figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>16:9</th><th>9:16</th></tr></thead>
+        <tbody>
+          <tr><td>形</td><td>横長</td><td>縦長</td></tr>
+          <tr><td>見る画面</td><td>テレビ・パソコン・横向きのスマホ</td><td>縦向きのスマホ</td></tr>
+          <tr><td>主な用途</td><td>YouTube の通常動画、テレビ番組、映画以外の映像全般</td><td>YouTube ショート、TikTok、リール、ストーリーズ</td></tr>
+          <tr><td>向いている内容</td><td>風景、複数人のトーク、ゲーム画面、解説</td><td>1人の自撮り、商品紹介、ダンス、短いネタ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sizes">代表的な解像度</h2>
+    <p>16:9 と 9:16 は、幅と高さの数字を入れ替えるだけで変換できます。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>呼び方</th><th>16:9（横）</th><th>9:16（縦）</th></tr></thead>
+        <tbody>
+          <tr><td>HD（720p）</td><td class="num">1280 × 720</td><td class="num">720 × 1280</td></tr>
+          <tr><td>フルHD（1080p）</td><td class="num">1920 × 1080</td><td class="num">1080 × 1920</td></tr>
+          <tr><td>QHD（1440p）</td><td class="num">2560 × 1440</td><td class="num">1440 × 2560</td></tr>
+          <tr><td>4K（2160p）</td><td class="num">3840 × 2160</td><td class="num">2160 × 3840</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「1080p」などの呼び方は、横動画では高さ、縦動画では幅の数字を指すのが一般的です。縦動画の「1080p」は 1080 × 1920 のことなので、書き出し設定で数字の向きを間違えないようにしましょう。</p>
+
+    <div class="cta">
+      <p>縦横を入れ替えた解像度をすぐに確認<small>計算ツールの矢印ボタンで、幅と高さをワンタップで入れ替えられます</small></p>
+      <a href="/?w=1920&amp;h=1080">1920 × 1080 で開く</a>
+    </div>
+
+    <h2 id="use">どちらを使うべき？用途別の使い分け</h2>
+    <h3>16:9 が向いている場合</h3>
+    <ul>
+      <li>YouTube の通常動画として、じっくり見てもらいたい</li>
+      <li>テレビやパソコンの大きな画面で見られることが多い</li>
+      <li>風景や複数人を横に並べて映したい</li>
+      <li>ゲーム実況や画面録画など、元の映像が横長</li>
+    </ul>
+    <h3>9:16 が向いている場合</h3>
+    <ul>
+      <li>YouTube ショート・TikTok・Instagram リールに投稿したい</li>
+      <li>スマホでスクロールしながら見られることが前提</li>
+      <li>1人の人物や1つの商品を大きく映したい</li>
+    </ul>
+    <p>迷ったときは「<strong>どこに投稿して、どの画面で見られるか</strong>」で決めましょう。投稿先ごとのサイズは <a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度</a>、<a href="/articles/tiktok-video-size/">TikTokの動画サイズ</a>、<a href="/articles/instagram-sizes/">Instagram投稿サイズまとめ</a> で詳しく解説しています。</p>
+
+    <h2 id="convert">横動画を縦動画にするときの注意点</h2>
+    <p>16:9 の動画を 9:16 にするとき、画面を埋めるには左右を大きく切り落とす必要があります。フルHD の横動画（1920 × 1080）で計算すると、次のようになります。</p>
+    <ul>
+      <li>高さ 1080 のまま 9:16 で切り抜くと、幅は 1080 × 9 ÷ 16 ≒ <strong>608</strong> になります。</li>
+      <li>元の幅 1920 のうち、残るのは約 3分の1 です。</li>
+      <li>608 × 1080 を 1080 × 1920 に引き伸ばすので、<strong>約1.8倍に拡大</strong>することになり、画質が粗くなります。</li>
+    </ul>
+    <p>切り抜かずに全体を入れると、今度は上下に大きな黒い帯が入り、画面の大部分が使われません。横動画を縦にするときの方法は、主に次の3つです。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方法</th><th>良いところ</th><th>気をつけること</th></tr></thead>
+        <tbody>
+          <tr><td>中央を切り抜く</td><td>画面いっぱいに表示できる</td><td>左右が切れる・画質が落ちる</td></tr>
+          <tr><td>上下に背景を付ける</td><td>元の映像を全部見せられる</td><td>映像が小さくなる。ぼかした映像や文字で背景を埋めると見栄えが良い</td></tr>
+          <tr><td>被写体を追って切り抜く</td><td>動く被写体も画面に収まる</td><td>手間がかかる（編集ソフトの自動機能も使える）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="both">横・縦の両方に使いたいときの撮り方</h2>
+    <p>同じ素材を横動画とショートの両方に使いたいときは、撮影の段階で工夫しておくと画質を保てます。</p>
+    <ul>
+      <li><strong>4K で撮る</strong>：3840 × 2160 で撮れば、9:16 で切り抜いても約 1216 × 2160 の範囲が残ります。これを 1080 × 1920 に縮小すれば、画質を落とさずに縦動画を作れます。</li>
+      <li><strong>被写体を画面の中央に置く</strong>：縦に切り抜いたときに、左右の端にいる人や物は切れてしまいます。大事なものは中央に寄せて撮りましょう。</li>
+      <li><strong>縦と横で別々に撮る</strong>：時間に余裕があれば、それぞれの向きで撮るのがいちばんきれいです。</li>
+    </ul>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>9:16 の動画を YouTube の通常動画として出せますか？</summary>
+      <p>出せます。ただし、3分以内の縦長動画は自動的にショートとして扱われます。パソコンで見ると左右に大きな余白が入るため、通常動画として見てもらいたいなら 16:9 がおすすめです。</p>
+    </details>
+    <details>
+      <summary>16:10 や 4:3 とは何が違いますか？</summary>
+      <p>どちらも横長ですが、16:9 より少し縦に高い比率です。16:10 はパソコンのモニター、4:3 は昔のテレビや iPad などで使われています。動画を作るなら、基本は 16:9 か 9:16 で問題ありません。</p>
+    </details>
+    <details>
+      <summary>縦動画をテレビで流すとどうなりますか？</summary>
+      <p>テレビは横長の画面なので、左右に大きな黒い余白が入り、映像は中央に小さく表示されます。テレビやプロジェクターで流す予定があるなら 16:9 で作りましょう。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>比率を固定した解像度の変換や、縦横の入れ替えができます</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定【2026年版】</a></li>
+      <li><a href="/articles/tiktok-video-size/">TikTokの動画サイズと書き出し設定【2026年版】</a></li>
+      <li><a href="/articles/instagram-sizes/">Instagram投稿サイズまとめ【2026年版】</a></li>
+      <li><a href="/articles/cinemascope/">シネスコ（2.39:1）とは？映画っぽい比率の作り方</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

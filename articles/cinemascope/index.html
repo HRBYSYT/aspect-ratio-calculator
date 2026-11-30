@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方｜RatioKit</title>
+<meta name="description" content="シネスコ（シネマスコープ・2.39:1）とは、映画で使われるとても横長な画面比率です。16:9やビスタ（1.85:1）との違い、1920×804などの解像度と黒帯の太さ、DaVinci Resolve・Premiere Proでシネスコにする方法を解説します。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/cinemascope/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方">
+<meta property="og:description" content="シネスコの意味、16:9・ビスタとの違い、解像度と黒帯の太さ、編集ソフトでの作り方を解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/cinemascope/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方",
+      "description": "シネスコの意味、16:9・ビスタとの違い、解像度と黒帯の太さ、編集ソフトでの作り方を解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/cinemascope/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "シネスコ（2.39:1）とは" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>シネスコ（2.39:1）とは</li>
+  </ol>
+
+  <article>
+    <h1>シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方</h1>
+    <p class="meta">公開日：2026年11月30日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>シネスコ（シネマスコープ）は、<strong>横幅が高さの約2.39倍</strong>ある、とても横長な映画の画面比率です。</li>
+        <li>フルHD なら <strong>1920 × 804</strong>、4K なら <strong>3840 × 1608</strong> が目安です。</li>
+        <li>16:9 の動画に<strong>上下の黒い帯</strong>を入れると、シネスコのような映画っぽい雰囲気になります。</li>
+        <li>帯の太さは、フルHD で上下それぞれ <strong>138px</strong>、4K で <strong>276px</strong> です。</li>
+      </ul>
+    </div>
+
+    <p>映画館やミュージックビデオで見る、上下に黒い帯のある横長の映像。あの比率が「シネスコ」です。この記事では、シネスコとは何か、ほかの比率との違い、編集ソフトでシネスコの映像を作る方法を解説します。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#what">シネスコとは</a></li>
+        <li><a href="#compare">ほかの比率との違い</a></li>
+        <li><a href="#sizes">シネスコの解像度と黒帯の太さ</a></li>
+        <li><a href="#how">編集ソフトでシネスコにする方法</a></li>
+        <li><a href="#tips">映画っぽく見せるコツ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what">シネスコとは</h2>
+    <p>シネスコは「シネマスコープ（CinemaScope）」の略で、1950年代に映画館向けに作られた横長の画面方式の名前です。テレビとの違いを出すために、それまでよりずっと横に広い画面が使われるようになりました。</p>
+    <p>当初の比率は 2.35:1 でしたが、のちに規格が見直され、現在は <strong>2.39:1</strong>（2.40:1 と呼ばれることもあります）が一般的です。今では方式の名前というより、「とても横長な映画の比率」の呼び名として使われています。</p>
+    <p>横に広い画面は、風景の広がりや、人物と背景の距離感を表現しやすく、映像に特別な雰囲気が出ます。そのため、映画だけでなく、ミュージックビデオや CM、旅行の Vlog などでもよく使われています。</p>
+
+    <h2 id="compare">ほかの比率との違い</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 240 170" role="img" aria-label="16:9・ビスタ・シネスコの形の比較" style="width:240px">
+        <rect x="8" y="6" width="224" height="126" rx="4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="8" y="8.5" width="224" height="121" rx="2" fill="none" stroke="#ff9f0a" stroke-width="1.5"/>
+        <rect x="8" y="22" width="224" height="94" rx="3" fill="rgba(10,132,255,.18)" stroke="#0a84ff" stroke-width="2"/>
+        <text x="120" y="74" fill="#f2f2f5" font-size="13" text-anchor="middle" font-family="sans-serif">2.39:1</text>
+        <text x="8" y="154" fill="rgba(255,255,255,.6)" font-size="11" font-family="sans-serif">点線：16:9　オレンジ：1.85:1</text>
+      </svg>
+      <figcaption>
+        <p>同じ横幅でくらべると、シネスコは 16:9 より高さがかなり低く、横長に見えます。</p>
+      </figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比率</th><th>呼び方</th><th>主な用途</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1.78:1（16:9）</td><td>ワイド</td><td>テレビ・YouTube・一般的な動画</td></tr>
+          <tr><td class="num">1.85:1</td><td>ビスタ（アメリカンビスタ）</td><td>映画（会話中心の作品に多い）</td></tr>
+          <tr><td class="num">2.39:1</td><td>シネスコ</td><td>映画（大作・アクション・風景の多い作品）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sizes">シネスコの解像度と黒帯の太さ</h2>
+    <p>シネスコの高さは「幅 ÷ 2.39」で求められます。割り切れないので、動画では偶数に丸めた値を使います。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>元の解像度</th><th>シネスコ部分</th><th>黒帯（上下各）</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1280 × 720</td><td class="num">1280 × 536</td><td class="num">92px</td></tr>
+          <tr><td class="num">1920 × 1080</td><td class="num">1920 × 804</td><td class="num">138px</td></tr>
+          <tr><td class="num">3840 × 2160</td><td class="num">3840 × 1608</td><td class="num">276px</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>映画館向けの規格（DCI）では、シネスコは 2K で 2048 × 858、4K で 4096 × 1716 と決められています。</p>
+    <p>なお、計算ツールで幅 3840・比率 2.39:1 を入れると、高さは 1607（正確には 1606.69…）と表示されます。動画として書き出すなら、偶数の 1608 にしておくと安心です。</p>
+
+    <div class="cta">
+      <p>シネスコの高さをすぐに計算<small>好きな横幅を入れるだけで、2.39:1 の高さがわかります</small></p>
+      <a href="/?w=1920&amp;h=804">1920 × 804 で開く</a>
+    </div>
+
+    <h2 id="how">編集ソフトでシネスコにする方法</h2>
+    <p>シネスコの動画を作るには、主に2つの方法があります。</p>
+    <h3>方法1：16:9 の動画に黒帯を入れる</h3>
+    <p>いちばん手軽で、よく使われる方法です。書き出すサイズは 1920 × 1080 のままで、上下を黒く隠します。YouTube などにそのまま投稿でき、16:9 の動画と混ぜても扱いやすいのが利点です。</p>
+    <ul>
+      <li><strong>DaVinci Resolve</strong>：「タイムライン」メニューの「出力ブランキング」から <code>2.39</code> を選ぶと、上下に黒帯が入ります。</li>
+      <li><strong>Premiere Pro</strong>：調整レイヤーを作って「クロップ」エフェクトをかけ、上下をそれぞれ 12.8% ほど切り取ります（1080 のうち 138px ≒ 12.8%）。</li>
+      <li><strong>CapCut など</strong>：「レターボックス」や「シネマ」といった名前のエフェクトやテンプレートを使うと、黒帯を簡単に入れられます。</li>
+    </ul>
+    <h3>方法2：タイムラインの解像度をシネスコにする</h3>
+    <p>タイムラインの解像度そのものを 1920 × 804 などにして、黒帯のない動画として書き出す方法です。映像の上下を自由に調整しやすく、ファイルにも余分な黒い部分が入りません。YouTube に投稿した場合も、プレーヤー側で上下に余白を付けて再生されます。</p>
+
+    <h2 id="tips">映画っぽく見せるコツ</h2>
+    <ul>
+      <li><strong>撮影のときから上下が切れることを考える</strong>：後から黒帯を入れると、上下が隠れます。頭や足元が切れないよう、少し引き気味に撮っておきましょう。</li>
+      <li><strong>横の広がりを活かした構図にする</strong>：人物を左右どちらかに寄せ、反対側に空間を残すと、シネスコらしい画になります。</li>
+      <li><strong>テロップは帯の中に入れない</strong>：黒帯の上に字幕を出す作品もありますが、スマホでは帯部分が切れて表示されることがあります。字幕は映像の中に入れるのが無難です。</li>
+      <li><strong>色合いも整える</strong>：比率だけでなく、コントラストや色味を少し調整すると、より映画らしい雰囲気になります。</li>
+    </ul>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>2.35:1 と 2.39:1 はどちらを使えばいいですか？</summary>
+      <p>見た目の違いはごくわずかです。現在の映画で一般的なのは 2.39:1 なので、迷ったら 2.39:1 を使いましょう。</p>
+    </details>
+    <details>
+      <summary>黒帯を入れると画質は落ちますか？</summary>
+      <p>上下を黒く隠すだけなので、映像の部分の画質は変わりません。ただし、映像として見える範囲は狭くなります。</p>
+    </details>
+    <details>
+      <summary>スマホの縦動画でもシネスコはできますか？</summary>
+      <p>9:16 の画面の中にシネスコの映像を置くことはできますが、画面のほとんどが余白になります。縦動画では、シネスコの映像の上下にタイトルや字幕を置くデザインがよく使われます。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの比率も計算してみる<small>シネマ 2.39:1 のプリセットもあります</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/16-9-vs-9-16/">16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点</a></li>
+      <li><a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定【2026年版】</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

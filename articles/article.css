@@ -78,7 +78,7 @@ th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--bo
 th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface); white-space: nowrap; }
 tbody tr:last-child td { border-bottom: none; }
 td:first-child { color: var(--text); white-space: nowrap; }
-@media (max-width: 519px) { th, td { padding: 10px 10px; font-size: 13.5px; } }
+@media (max-width: 519px) { th, td { padding: 10px 10px; font-size: 13.5px; } td:first-child { white-space: normal; min-width: 5em; } }
 td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* セーフゾーン図 */

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>TikTokの動画サイズと書き出し設定【2026年版】最適な解像度・比率｜RatioKit</title>
+<meta name="description" content="TikTokの動画サイズは1080×1920（9:16）が基本。フレームレート・形式などの書き出し設定、文字が隠れないセーフゾーン、横動画を投稿したときの表示、画質を落とさないコツ、YouTubeショート・リールとの使い回しまで解説します。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/tiktok-video-size/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="TikTokの動画サイズと書き出し設定【2026年版】">
+<meta property="og:description" content="TikTokの推奨サイズ1080×1920（9:16）、書き出し設定、セーフゾーン、画質を落とさないコツを解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/tiktok-video-size/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "TikTokの動画サイズと書き出し設定【2026年版】",
+      "description": "TikTokの推奨サイズ1080×1920（9:16）、書き出し設定、セーフゾーン、画質を落とさないコツを解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/tiktok-video-size/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "TikTokの動画サイズ" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>TikTokの動画サイズ</li>
+  </ol>
+
+  <article>
+    <h1>TikTokの動画サイズと書き出し設定【2026年版】</h1>
+    <p class="meta">公開日：2026年11月30日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>TikTok の動画サイズは <strong>1080 × 1920（縦長 9:16）</strong>が基本です。</li>
+        <li>書き出しは <strong>MP4（H.264）</strong>、フレームレートは <strong>30fps か 60fps</strong> にします。</li>
+        <li>画面の<strong>下側と右側</strong>には文字やボタンが重なるので、テロップは中央寄りに置きます。</li>
+        <li>同じ動画を <strong>YouTube ショートや Instagram リールにも</strong>使い回せます。</li>
+      </ul>
+    </div>
+
+    <p>TikTok はスマホを縦に持って見ることが前提のサービスです。サイズが合っていないと、上下に余白が入ったり、大事な文字がボタンに隠れたりします。この記事では、TikTok に投稿する動画の最適なサイズと書き出し設定、画質を落とさないための注意点をまとめます。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#settings">推奨設定の一覧</a></li>
+        <li><a href="#size">なぜ 1080 × 1920 なのか</a></li>
+        <li><a href="#safezone">文字が隠れないセーフゾーン</a></li>
+        <li><a href="#other">横動画・正方形の動画を投稿すると</a></li>
+        <li><a href="#quality">画質を落とさないコツ</a></li>
+        <li><a href="#reuse">ショート・リールとの使い回し</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="settings">推奨設定の一覧</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>推奨値</th></tr></thead>
+        <tbody>
+          <tr><td>解像度</td><td><b>1080 × 1920</b></td></tr>
+          <tr><td>アスペクト比</td><td>9:16（縦長）</td></tr>
+          <tr><td>フレームレート</td><td>30fps または 60fps（撮影時と同じ値）</td></tr>
+          <tr><td>ファイル形式</td><td>MP4（MOV にも対応）</td></tr>
+          <tr><td>映像コーデック</td><td>H.264</td></tr>
+          <tr><td>音声</td><td>AAC、ステレオ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">TikTok の仕様（投稿できる長さやファイルサイズの上限など）は、アップデートやアカウントによって変わることがあります。この記事は2026年11月時点の情報です。最新の情報は TikTok のヘルプセンターも確認してください。</div>
+
+    <h2 id="size">なぜ 1080 × 1920 なのか</h2>
+    <p>TikTok の再生画面は、スマホの縦向きの画面いっぱいに動画を表示します。スマホの画面に近い 9:16 で作ると、余白なく全画面で表示されます。</p>
+    <p>9:16 のなかでも 1080 × 1920 は、スマホのカメラや編集アプリが標準で対応しているサイズで、画質と容量のバランスが良い解像度です。TikTok では 1080p で再生されるのが基本なので、それより大きなサイズで作っても、見た目の画質はほとんど変わりません。</p>
+
+    <div class="cta">
+      <p>9:16 の解像度をすぐに計算<small>幅か高さを入れるだけで、もう片方を自動で計算します</small></p>
+      <a href="/?w=1080&amp;h=1920">1080 × 1920 で開く</a>
+    </div>
+
+    <h2 id="safezone">文字が隠れないセーフゾーン</h2>
+    <p>TikTok の再生画面では、動画の上にいろいろな文字やボタンが重なります。</p>
+    <ul>
+      <li><strong>上側</strong>：「フォロー中」「おすすめ」などのタブ</li>
+      <li><strong>右側</strong>：プロフィールアイコン、いいね・コメント・保存・シェアのボタン</li>
+      <li><strong>下側</strong>：アカウント名、キャプション、使用している音源の名前</li>
+    </ul>
+    <figure class="figure">
+      <svg viewBox="0 0 180 320" role="img" aria-label="TikTok のセーフゾーンの目安">
+        <defs><clipPath id="scr"><rect x="1" y="1" width="178" height="318" rx="10"/></clipPath></defs>
+        <rect x="1" y="1" width="178" height="318" rx="10" fill="#141417"/>
+        <g clip-path="url(#scr)" fill="rgba(255,159,10,.22)">
+          <rect x="0" y="0" width="180" height="26"/>
+          <rect x="0" y="236" width="180" height="84"/>
+          <rect x="150" y="26" width="30" height="210"/>
+        </g>
+        <rect x="1" y="1" width="178" height="318" rx="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        <rect x="50" y="10" width="34" height="6" rx="3" fill="rgba(255,255,255,.3)"/><rect x="94" y="10" width="34" height="6" rx="3" fill="rgba(255,255,255,.45)"/>
+        <circle cx="165" cy="120" r="7" fill="rgba(255,255,255,.35)"/><circle cx="165" cy="148" r="6" fill="rgba(255,255,255,.35)"/><circle cx="165" cy="172" r="6" fill="rgba(255,255,255,.35)"/><circle cx="165" cy="196" r="6" fill="rgba(255,255,255,.35)"/><circle cx="165" cy="220" r="6" fill="rgba(255,255,255,.35)"/>
+        <rect x="12" y="258" width="70" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="12" y="274" width="120" height="7" rx="3.5" fill="rgba(255,255,255,.25)"/><rect x="12" y="290" width="90" height="7" rx="3.5" fill="rgba(255,255,255,.2)"/>
+        <rect x="14" y="34" width="128" height="194" rx="6" fill="rgba(10,132,255,.14)" stroke="#0a84ff" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="78" y="136" fill="#f2f2f5" font-size="13" text-anchor="middle" font-family="sans-serif">安全</text>
+      </svg>
+      <figcaption>
+        <p><span class="legend" style="background:rgba(255,159,10,.5)"></span>ボタンや文字が重なりやすい範囲</p>
+        <p><span class="legend" style="background:#0a84ff"></span>テロップや顔を置いても安全な範囲</p>
+        <p>1080 × 1920 の場合の目安は、<strong>上 約150px・下 約500px・右 約180px</strong> を避けることです。TikTok は下側の文字が多いため、ほかのサービスより下を広めに空けておきましょう。</p>
+      </figcaption>
+    </figure>
+    <p>キャプションが長いと、下側の文字の範囲はさらに広がります。テロップは画面の中央から少し上に置くと安心です。</p>
+
+    <h2 id="other">横動画・正方形の動画を投稿すると</h2>
+    <p>16:9 の横動画や 1:1 の正方形の動画も投稿できますが、9:16 の画面に収めるため、上下に大きな余白が入ります。画面の多くが使われず、スクロール中に目に留まりにくくなります。</p>
+    <p>横動画を TikTok に投稿したいときは、縦長のタイムラインに配置し直すのがおすすめです。方法や注意点は <a href="/articles/16-9-vs-9-16/">16:9と9:16の違い</a> で解説しています。</p>
+
+    <h2 id="quality">画質を落とさないコツ</h2>
+    <ul>
+      <li><strong>1080 × 1920 で書き出す</strong>：720p などの小さいサイズで書き出すと、TikTok 上で引き伸ばされて粗く見えます。</li>
+      <li><strong>高画質アップロードの設定を確認する</strong>：投稿画面の設定に「高画質でアップロード」などの項目がある場合はオンにしましょう。表示される場所はアプリのバージョンによって異なります。</li>
+      <li><strong>Wi-Fi など安定した回線でアップロードする</strong>：回線が不安定だと、アップロードに失敗したり時間がかかったりします。</li>
+      <li><strong>何度も書き出し直さない</strong>：一度書き出した動画を別のアプリで編集して書き出し直すと、そのたびに画質が落ちます。</li>
+      <li><strong>他の SNS から保存した動画を使わない</strong>：すでに圧縮された動画なので、画質が落ちているうえにロゴなどが入っていることがあります。元の編集データから書き出しましょう。</li>
+    </ul>
+
+    <h2 id="reuse">ショート・リールとの使い回し</h2>
+    <p>TikTok、YouTube ショート、Instagram リールは、どれも 1080 × 1920（9:16）が推奨です。同じ動画を3つのサービスに投稿できるので、まとめて作ると効率的です。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>サービス</th><th>推奨サイズ</th><th>下側の文字の多さ</th></tr></thead>
+        <tbody>
+          <tr><td>TikTok</td><td class="num">1080 × 1920</td><td>多い</td></tr>
+          <tr><td>YouTube ショート</td><td class="num">1080 × 1920</td><td>普通</td></tr>
+          <tr><td>Instagram リール</td><td class="num">1080 × 1920</td><td>普通</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>使い回すときは、いちばん文字が多い TikTok に合わせて、テロップを中央寄りに置いておくと、どのサービスでも隠れにくくなります。それぞれの詳しいサイズは <a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度</a> と <a href="/articles/instagram-sizes/">Instagram投稿サイズまとめ</a> を参考にしてください。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>4K で投稿すると画質は良くなりますか？</summary>
+      <p>TikTok では 1080p で再生されるのが基本なので、4K で投稿しても見た目の画質はほとんど変わりません。ファイルが大きくなりアップロードに時間がかかるため、1080 × 1920 で書き出すのがおすすめです。</p>
+    </details>
+    <details>
+      <summary>投稿した動画がぼやけるのはなぜですか？</summary>
+      <p>TikTok はアップロードされた動画を再圧縮するため、元の動画より画質は少し落ちます。小さい解像度で書き出している、高画質アップロードがオフになっている、回線が不安定、といった原因も考えられます。上の「画質を落とさないコツ」を確認してみてください。</p>
+    </details>
+    <details>
+      <summary>フレームレートは 30fps と 60fps のどちらが良いですか？</summary>
+      <p>ダンスやゲームなど動きの多い動画は 60fps の方がなめらかです。トークや紹介動画なら 30fps で十分です。撮影したときのフレームレートに合わせて書き出しましょう。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>YouTube・Instagram・TikTok 向けのプリセット付き</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定【2026年版】</a></li>
+      <li><a href="/articles/instagram-sizes/">Instagram投稿サイズまとめ【2026年版】</a></li>
+      <li><a href="/articles/16-9-vs-9-16/">16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点</a></li>
+    </ul>
+
+    <h2 id="sources">参考</h2>
+    <ul class="sources">
+      <li><a href="https://support.tiktok.com/ja" target="_blank" rel="noopener">TikTok ヘルプセンター</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
