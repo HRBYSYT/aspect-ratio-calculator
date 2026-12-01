@@ -51,7 +51,7 @@ article p { margin: 0 0 16px; }
 article ul, article ol { margin: 0 0 18px; padding-left: 1.4em; }
 article li { margin-bottom: 6px; }
 article strong, article b { color: var(--text); font-weight: 600; }
-article code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+article code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .88em; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; color: var(--text); }
 
 /* 結論ボックス */
 .summary { background: var(--surface); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 28px; }
@@ -118,3 +118,7 @@ details p { margin: 0 0 14px; font-size: 15px; }
 .site-footer nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
 .site-footer nav a:hover { color: var(--text); background: var(--surface-2); }
 @media (max-width: 519px) { .site-footer { flex-direction: column-reverse; align-items: flex-start; } }
+
+/* コマンド */
+pre.cmd { line-height: 1.6; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0 0 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+pre.cmd code { background: none; border: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }

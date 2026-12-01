@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>動画の黒帯（レターボックス）が入る原因と消し方｜編集ソフト・ffmpeg別｜RatioKit</title>
+<meta name="description" content="動画の上下や左右に黒帯（レターボックス・ピラーボックス）が入る原因と消し方を解説。比率を合わせる・拡大して切り抜く・背景で埋めるの3つの方法、DaVinci Resolve・Premiere Pro・CapCutでの操作、ffmpegのcropdetectを使った自動での切り取りまでまとめています。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/remove-black-bars/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="動画の黒帯（レターボックス）が入る原因と消し方">
+<meta property="og:description" content="黒帯が入る原因と、編集ソフトやffmpegで黒帯を消す方法、黒帯を出さない予防策を解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/remove-black-bars/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "動画の黒帯（レターボックス）が入る原因と消し方",
+      "description": "黒帯が入る原因と、編集ソフトやffmpegで黒帯を消す方法、黒帯を出さない予防策を解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/remove-black-bars/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "動画の黒帯の原因と消し方" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>動画の黒帯の原因と消し方</li>
+  </ol>
+
+  <article>
+    <h1>動画の黒帯（レターボックス）が入る原因と消し方</h1>
+    <p class="meta">公開日：2026年12月1日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>黒帯は、<strong>映像の比率と画面（タイムライン）の比率が違う</strong>ときに、余った部分を埋めるために入ります。</li>
+        <li>上下の黒帯を<strong>レターボックス</strong>、左右の黒帯を<strong>ピラーボックス</strong>と呼びます。</li>
+        <li>消すには、<strong>比率を合わせる</strong>か、<strong>拡大して切り抜く</strong>か、<strong>背景で埋める</strong>かのどれかです。</li>
+        <li>いちばん確実なのは、<strong>最初から投稿先の比率で作ること</strong>です。</li>
+      </ul>
+    </div>
+
+    <p>書き出した動画やアップロードした動画に、いつの間にか黒い帯が入っていた。動画編集でよくあるトラブルの一つです。この記事では、黒帯が入る原因と、編集ソフトや ffmpeg で黒帯を消す方法を解説します。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#types">黒帯の種類</a></li>
+        <li><a href="#causes">黒帯が入る主な原因</a></li>
+        <li><a href="#fix">黒帯を消す3つの方法</a></li>
+        <li><a href="#software">編集ソフト別の消し方</a></li>
+        <li><a href="#ffmpeg">ffmpeg で消す方法</a></li>
+        <li><a href="#prevent">黒帯を出さないための予防策</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="types">黒帯の種類</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 250 80" role="img" aria-label="レターボックスとピラーボックス" style="width:260px">
+        <rect x="2" y="2" width="112" height="63" rx="4" fill="#000" stroke="rgba(255,255,255,.3)"/>
+        <rect x="2" y="13" width="112" height="41" fill="rgba(10,132,255,.35)"/>
+        <text x="58" y="78" fill="rgba(255,255,255,.75)" font-size="10" text-anchor="middle" font-family="sans-serif">レターボックス</text>
+        <rect x="136" y="2" width="112" height="63" rx="4" fill="#000" stroke="rgba(255,255,255,.3)"/>
+        <rect x="174" y="2" width="36" height="63" fill="rgba(10,132,255,.35)"/>
+        <text x="192" y="78" fill="rgba(255,255,255,.75)" font-size="10" text-anchor="middle" font-family="sans-serif">ピラーボックス</text>
+      </svg>
+      <figcaption>
+        <p><strong>レターボックス</strong>：横長の映像を、それより縦に高い画面に入れたときに上下に入る黒帯。</p>
+        <p><strong>ピラーボックス</strong>：縦に高い映像を、それより横長の画面に入れたときに左右に入る黒帯。</p>
+      </figcaption>
+    </figure>
+    <p>上下と左右の両方に黒帯が入ることもあります。これは、すでに黒帯が付いた映像を、さらに比率の違う画面に入れたときによく起こります。</p>
+
+    <h2 id="causes">黒帯が入る主な原因</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>原因</th><th>よくある例</th></tr></thead>
+        <tbody>
+          <tr><td>素材とタイムラインの比率が違う</td><td>4:3 の昔の映像や、スマホの縦動画を 16:9 のタイムラインに置いた</td></tr>
+          <tr><td>タイムラインと書き出しの比率が違う</td><td>1920 × 1080 で編集して、1080 × 1080 で書き出した</td></tr>
+          <tr><td>画面録画のサイズが半端</td><td>パソコンやスマホの画面録画が 16:9 ではなかった</td></tr>
+          <tr><td>映像にもともと黒帯が付いている</td><td>シネスコ風の黒帯を入れた映像や、テレビ番組の録画</td></tr>
+          <tr><td>再生する側の画面の比率が違う</td><td>横長の動画をスマホの縦画面で見た、縦動画をパソコンで見た</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>最後の「再生する側の画面」の場合は、動画ファイルに黒帯が入っているわけではありません。YouTube などのプレーヤーが、画面に合わせて余白を表示しているだけです。この場合は、動画を見る画面の向きに合った比率で作り直すしかありません。</p>
+
+    <h2 id="fix">黒帯を消す3つの方法</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方法</th><th>良いところ</th><th>気をつけること</th></tr></thead>
+        <tbody>
+          <tr><td>比率を合わせる</td><td>映像が欠けない・画質が落ちない</td><td>投稿先の比率と違うと使えない</td></tr>
+          <tr><td>拡大して切り抜く</td><td>画面いっぱいに表示できる</td><td>端が切れる・拡大した分だけ画質が落ちる</td></tr>
+          <tr><td>背景で埋める</td><td>映像全体を見せられる</td><td>映像が小さくなる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「背景で埋める」方法では、黒の代わりに、同じ映像を拡大してぼかしたものを背景に敷くのが定番です。黒帯よりも自然に見え、縦動画に横長の映像を入れるときによく使われます。</p>
+
+    <div class="cta">
+      <p>切り抜いたあとの解像度を計算<small>比率を固定して、幅か高さを入れるだけで正確な値がわかります</small></p>
+      <a href="/?w=1920&amp;h=1080">計算ツールを開く</a>
+    </div>
+
+    <h2 id="software">編集ソフト別の消し方</h2>
+    <h3>DaVinci Resolve</h3>
+    <ul>
+      <li><strong>タイムラインの比率を素材に合わせる</strong>：「タイムライン設定」で解像度を変更します。詳しくは <a href="/articles/davinci-resolve-timeline-resolution/">DaVinci Resolveでタイムラインの解像度を変える方法</a> で解説しています。</li>
+      <li><strong>画面いっぱいに拡大する</strong>：クリップを選んで、インスペクタの「ズーム」を上げます。プロジェクト設定の「イメージスケーリング」で、比率の違う素材をフレームいっぱいに合わせる設定に変えることもできます。</li>
+      <li><strong>出力ブランキングを確認する</strong>：「タイムライン」メニューの「出力ブランキング」が設定されていると、意図せず黒帯が入ります。不要なら「なし」にします。</li>
+    </ul>
+    <h3>Premiere Pro</h3>
+    <ul>
+      <li>クリップを右クリックし、<strong>「フレームサイズに合わせる」</strong>を選ぶと、比率を保ったまま画面に収まります（比率が違うと黒帯は残ります）。</li>
+      <li>黒帯を消したいときは、エフェクトコントロールの「スケール」を上げて、画面いっぱいに拡大します。</li>
+      <li>シーケンスの設定と書き出し設定の解像度がそろっているかも確認しましょう。</li>
+    </ul>
+    <h3>CapCut</h3>
+    <ul>
+      <li>「比率」で投稿先に合った比率（9:16 や 16:9）を選びます。</li>
+      <li>プレビュー上で映像を指で広げて拡大するか、「背景」から「ぼかし」を選んで余白を埋めます。</li>
+    </ul>
+
+    <h2 id="ffmpeg">ffmpeg で消す方法</h2>
+    <p>コマンドで動画を処理できる <strong>ffmpeg</strong> を使うと、編集ソフトを開かずに黒帯を消せます。</p>
+    <h3>付いている黒帯を自動で見つけて切り取る</h3>
+    <p>まず、黒帯を除いた範囲を調べます。</p>
+    <pre class="cmd"><code>ffmpeg -i input.mp4 -vf cropdetect -f null -</code></pre>
+    <p>表示されるログの最後の方に <code>crop=1920:804:0:138</code> のような値が出ます。これが「幅:高さ:左からの位置:上からの位置」です。この値を使って切り取ります。</p>
+    <pre class="cmd"><code>ffmpeg -i input.mp4 -vf crop=1920:804:0:138 -c:a copy output.mp4</code></pre>
+    <h3>比率の違う映像を、拡大して画面いっぱいにする</h3>
+    <p>例えば、どんな比率の映像でも 1920 × 1080 いっぱいに拡大し、はみ出した部分を切り取るには、次のようにします。</p>
+    <pre class="cmd"><code>ffmpeg -i input.mp4 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -c:a copy output.mp4</code></pre>
+    <p>数字を 1080:1920 に変えれば、縦動画にも使えます。計算ツールの「<code>scale=W:H</code>」形式のコピーを使うと、解像度の部分を簡単に用意できます。</p>
+    <div class="note">ffmpeg で映像を処理すると、映像は再圧縮されます。元のファイルは残しておき、別名で書き出すようにしましょう。</div>
+
+    <h2 id="prevent">黒帯を出さないための予防策</h2>
+    <ul>
+      <li><strong>編集を始める前に、投稿先の比率でタイムラインを作る</strong>：YouTube なら 16:9、ショートや TikTok なら 9:16 です。</li>
+      <li><strong>書き出しの解像度をタイムラインと同じにする</strong>：比率の違う解像度で書き出すと、黒帯やゆがみの原因になります。</li>
+      <li><strong>撮影時の向きと比率を意識する</strong>：縦動画にするなら、スマホを縦にして撮ると切り抜きが不要になります。</li>
+      <li><strong>画面録画は録画範囲を決めてから</strong>：録画する範囲を 16:9 などの決まった比率にしておくと、編集が楽になります。</li>
+    </ul>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>YouTube にアップしたら左右に黒帯が出ました</summary>
+      <p>動画が 16:9 より縦に高い比率（4:3 や縦動画など）になっている可能性があります。パソコンの YouTube プレーヤーは 16:9 なので、それと違う比率の動画には余白が表示されます。通常動画として出すなら 16:9 で作り直しましょう。</p>
+    </details>
+    <details>
+      <summary>シネスコの黒帯はわざと入れてもいいですか？</summary>
+      <p>問題ありません。映画のような雰囲気を出すために、あえて上下に黒帯を入れる演出はよく使われます。作り方は <a href="/articles/cinemascope/">シネスコ（2.39:1）とは？</a> で解説しています。</p>
+    </details>
+    <details>
+      <summary>拡大すると画質が落ちるのが気になります</summary>
+      <p>素材を高い解像度で撮っておくと、拡大しても画質が落ちにくくなります。例えば 4K で撮った素材は、フルHD で書き出すなら2倍まで拡大しても画質がほとんど落ちません。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>ffmpeg 用の scale=W:H 形式でもコピーできます</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/16-9-vs-9-16/">16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点</a></li>
+      <li><a href="/articles/cinemascope/">シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方</a></li>
+      <li><a href="/articles/davinci-resolve-timeline-resolution/">DaVinci Resolveでタイムラインの解像度を変える方法</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>DaVinci Resolveでタイムラインの解像度を変える方法｜縦動画・4Kの設定｜RatioKit</title>
+<meta name="description" content="DaVinci Resolveでタイムライン解像度を変更する方法を解説。プロジェクト全体の設定、タイムラインごとの設定、縦動画（1080×1920）の作り方、イメージスケーリングによる素材の見え方、書き出し解像度との関係、よくあるトラブルまでまとめています。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/davinci-resolve-timeline-resolution/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="DaVinci Resolveでタイムラインの解像度を変える方法">
+<meta property="og:description" content="プロジェクト全体・タイムラインごとの解像度変更、縦動画の作り方、イメージスケーリングの設定を解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/davinci-resolve-timeline-resolution/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "DaVinci Resolveでタイムラインの解像度を変える方法",
+      "description": "プロジェクト全体・タイムラインごとの解像度変更、縦動画の作り方、イメージスケーリングの設定を解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/davinci-resolve-timeline-resolution/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "DaVinci Resolveのタイムライン解像度" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>DaVinci Resolveのタイムライン解像度</li>
+  </ol>
+
+  <article>
+    <h1>DaVinci Resolveでタイムラインの解像度を変える方法</h1>
+    <p class="meta">公開日：2026年12月1日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>プロジェクト全体を変えるなら、<strong>「プロジェクト設定」→「マスター設定」→「タイムライン解像度」</strong>で変更します。</li>
+        <li>1つのタイムラインだけ変えるなら、<strong>タイムラインを右クリック →「タイムライン設定」</strong>で「プロジェクト設定を使用」のチェックを外します。</li>
+        <li>縦動画（1080 × 1920）は「カスタム」を選んで数値を入れれば作れます。</li>
+        <li>解像度を変えたあとに素材がはみ出したり黒帯が出たりするときは、<strong>「イメージスケーリング」</strong>の設定を確認します。</li>
+      </ul>
+    </div>
+
+    <p>DaVinci Resolve で「縦動画を作りたい」「4K のプロジェクトをフルHDで作業したい」というときに必要なのが、タイムライン解像度の変更です。この記事では、プロジェクト全体の解像度を変える方法と、タイムラインごとに解像度を変える方法、変更したときに素材の見え方がどう変わるかを解説します。</p>
+    <div class="note">メニューの名前や位置は、DaVinci Resolve のバージョンや表示言語によって少し異なることがあります。この記事は日本語表示を前提に、2026年12月時点の一般的な操作で説明しています。</div>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#project">プロジェクト全体の解像度を変える</a></li>
+        <li><a href="#timeline">タイムラインごとに解像度を変える</a></li>
+        <li><a href="#vertical">縦動画（9:16）のタイムラインを作る</a></li>
+        <li><a href="#scaling">解像度を変えたときの素材の見え方</a></li>
+        <li><a href="#deliver">書き出し時の解像度との関係</a></li>
+        <li><a href="#trouble">よくあるトラブル</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="project">プロジェクト全体の解像度を変える</h2>
+    <p>プロジェクトで最初に作られるタイムラインや、新しく作るタイムラインの標準の解像度を変える方法です。</p>
+    <ol>
+      <li>画面右下の<strong>歯車アイコン</strong>をクリックして「プロジェクト設定」を開きます（メニューの「ファイル」→「プロジェクト設定」からも開けます）。</li>
+      <li>左の一覧から<strong>「マスター設定」</strong>を選びます。</li>
+      <li>「タイムラインフォーマット」の<strong>「タイムライン解像度」</strong>から、使いたい解像度を選びます。一覧にない場合は「カスタム」を選び、幅と高さを入力します。</li>
+      <li>右下の「保存」をクリックします。</li>
+    </ol>
+    <p>よく使う解像度は次の通りです。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>用途</th><th>タイムライン解像度</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube の横動画（フルHD）</td><td class="num">1920 × 1080</td></tr>
+          <tr><td>YouTube の横動画（4K）</td><td class="num">3840 × 2160</td></tr>
+          <tr><td>ショート・TikTok・リール</td><td class="num">1080 × 1920</td></tr>
+          <tr><td>Instagram フィード（4:5）</td><td class="num">1080 × 1350</td></tr>
+          <tr><td>正方形</td><td class="num">1080 × 1080</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">タイムラインに素材を置いたあとは、<strong>タイムラインのフレームレートは変更できません</strong>。解像度はあとから変えられますが、フレームレートは最初に決めておきましょう。</div>
+
+    <h2 id="timeline">タイムラインごとに解像度を変える</h2>
+    <p>同じプロジェクトの中で「横動画」と「縦動画」を両方作りたいときは、タイムラインごとに解像度を変えるのが便利です。</p>
+    <h3>新しくタイムラインを作るとき</h3>
+    <ol>
+      <li>「ファイル」→「新規タイムライン」を選びます。</li>
+      <li>表示された画面で<strong>「プロジェクト設定を使用」のチェックを外します</strong>。</li>
+      <li>「フォーマット」タブで、タイムライン解像度を設定して「作成」をクリックします。</li>
+    </ol>
+    <h3>すでにあるタイムラインを変えるとき</h3>
+    <ol>
+      <li>メディアプールで、変えたいタイムラインを右クリックします。</li>
+      <li>「タイムライン」→<strong>「タイムライン設定」</strong>を選びます。</li>
+      <li>「プロジェクト設定を使用」のチェックを外し、「フォーマット」タブで解像度を変更します。</li>
+    </ol>
+    <p>横動画のタイムラインを複製してから、複製した方の解像度を縦長に変えると、編集した内容を引き継いだまま縦動画を作れます。</p>
+
+    <h2 id="vertical">縦動画（9:16）のタイムラインを作る</h2>
+    <p>縦動画を作るときは、タイムライン解像度で「カスタム」を選び、<strong>幅 1080・高さ 1920</strong> と入力します。バージョンによっては「縦向きの解像度を使用」というチェックがあり、これをオンにすると選んだ解像度の幅と高さが入れ替わります。</p>
+    <p>横長の素材を縦のタイムラインに置くと、標準の設定では上下に黒い余白が入った小さな表示になります。画面いっぱいにしたい場合は、インスペクタの「ズーム」で拡大し、「位置」で見せたい部分に合わせましょう。</p>
+
+    <div class="cta">
+      <p>カスタム解像度をすぐに計算<small>比率を固定して、幅か高さを入れるだけで解像度がわかります</small></p>
+      <a href="/?w=1080&amp;h=1920">1080 × 1920 で開く</a>
+    </div>
+
+    <h2 id="scaling">解像度を変えたときの素材の見え方</h2>
+    <p>タイムラインと素材の解像度や比率が違うとき、素材をどう合わせるかは「プロジェクト設定」の<strong>「イメージスケーリング」</strong>で決まります。「入力スケーリング」で、解像度の異なるファイルの扱いを次のような方法から選べます（表示名はバージョンによって異なります）。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>設定</th><th>どうなるか</th></tr></thead>
+        <tbody>
+          <tr><td>全体が収まるようにスケール</td><td>素材全体が画面に収まる。比率が違うと黒い余白が出る（標準）</td></tr>
+          <tr><td>クロップしてフレームを埋める</td><td>画面いっぱいに拡大。比率が違うとはみ出した部分が切れる</td></tr>
+          <tr><td>リサイズしない（中央クロップ）</td><td>元の大きさのまま中央に置く</td></tr>
+          <tr><td>引き伸ばす</td><td>画面に合わせて縦横を引き伸ばす。映像がゆがむ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>個別のクリップだけ変えたいときは、クリップを選んでインスペクタの「リタイム＆スケーリング」から設定できます。</p>
+    <p>4K の素材をフルHD のタイムラインで使う場合は、標準の設定で自動的に縮小されて画面にぴったり収まります。拡大しても 4K の解像度の範囲までは画質が落ちにくいので、切り抜きやズームの演出にも使えます。</p>
+
+    <h2 id="deliver">書き出し時の解像度との関係</h2>
+    <p>「デリバー」ページの書き出し設定にも解像度の項目があり、タイムラインとは別の解像度で書き出すこともできます。ただし、比率が違う解像度を選ぶと、余白が入ったり映像がゆがんだりするため、<strong>基本はタイムラインと同じ解像度で書き出す</strong>のが安全です。</p>
+    <p>4K のタイムラインで編集して、フルHD で書き出すような「同じ比率で小さくする」使い方なら問題ありません。</p>
+    <div class="note">無料版の DaVinci Resolve では、扱える解像度の上限が 4K UHD（3840 × 2160）までです。それより大きい解像度は有料版（Studio）が必要です。</div>
+
+    <h2 id="trouble">よくあるトラブル</h2>
+    <h3>解像度を変えたら素材の位置やサイズがずれた</h3>
+    <p>タイムライン解像度を変えると、ズームや位置を手動で調整していたクリップは、見え方が変わることがあります。解像度は編集を始める前に決めておくのがいちばんです。途中で変える場合は、タイムラインを複製してから変更すると、元の状態に戻せます。</p>
+    <h3>書き出した動画に黒帯が入る</h3>
+    <p>タイムラインと書き出しの解像度の比率が違うか、素材の比率がタイムラインと違うことが原因です。詳しくは <a href="/articles/remove-black-bars/">動画の黒帯が入る原因と消し方</a> で解説しています。</p>
+    <h3>カスタム解像度で書き出せない</h3>
+    <p>幅や高さが<strong>奇数</strong>になっていないか確認しましょう。H.264 などのコーデックは、奇数の解像度に対応していないことがあります。計算ツールでは、奇数になったときに警告が表示されます。</p>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>ショート・Instagram・シネマ 2.39:1 などのプリセット付き</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定【2026年版】</a></li>
+      <li><a href="/articles/remove-black-bars/">動画の黒帯（レターボックス）が入る原因と消し方</a></li>
+      <li><a href="/articles/cinemascope/">シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

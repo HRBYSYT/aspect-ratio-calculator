@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>4K・フルHD・HDの違いとは？解像度の基本と動画での選び方｜RatioKit</title>
+<meta name="description" content="4K（3840×2160）・フルHD（1920×1080）・HD（1280×720）の違いを、画素数の比較や図でわかりやすく解説。1080pの「p」の意味、2Kや4Kの2種類の違い、YouTube・SNS向けの動画でどの解像度を選べばいいかまでまとめています。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/resolution-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="4K・フルHD・HDの違いとは？解像度の基本をわかりやすく解説">
+<meta property="og:description" content="4K・フルHD・HDの解像度と画素数の違い、1080pや2Kの意味、動画での選び方を解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/resolution-basics/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "4K・フルHD・HDの違いとは？解像度の基本をわかりやすく解説",
+      "description": "4K・フルHD・HDの解像度と画素数の違い、1080pや2Kの意味、動画での選び方を解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/resolution-basics/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "4K・フルHD・HDの違い" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>4K・フルHD・HDの違い</li>
+  </ol>
+
+  <article>
+    <h1>4K・フルHD・HDの違いとは？解像度の基本をわかりやすく解説</h1>
+    <p class="meta">公開日：2026年12月1日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>解像度は、映像を作っている<strong>点（画素・ピクセル）の数</strong>です。数が多いほど細かく表現できます。</li>
+        <li><strong>HD は 1280 × 720、フルHD は 1920 × 1080、4K は 3840 × 2160</strong> が一般的です。</li>
+        <li>4K の画素数はフルHD の<strong>ちょうど4倍</strong>です。</li>
+        <li>YouTube やSNS に出すなら<strong>フルHD で十分</strong>なことが多く、4K は撮影や編集の余裕として役立ちます。</li>
+      </ul>
+    </div>
+
+    <p>カメラや編集ソフト、テレビの説明でよく見る「4K」「フルHD」「1080p」。なんとなく「数字が大きいほうがきれい」とわかっていても、正確な違いは意外と知られていません。この記事では、解像度の基本と、動画を作るときにどの解像度を選べばいいかをわかりやすく解説します。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#what">解像度とは</a></li>
+        <li><a href="#list">主な解像度の一覧</a></li>
+        <li><a href="#compare">4K とフルHD はどれくらい違う？</a></li>
+        <li><a href="#names">「1080p」「2K」などの呼び方</a></li>
+        <li><a href="#choose">動画を作るときの選び方</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what">解像度とは</h2>
+    <p>デジタルの映像や画像は、小さな色の点（ピクセル）が縦横に並んでできています。<strong>解像度</strong>は、その点が横と縦にいくつ並んでいるかを表したものです。</p>
+    <p>例えば「1920 × 1080」なら、横に 1920 個、縦に 1080 個の点が並んでいて、全部で約207万個の点で映像ができています。点の数が多いほど、細かい部分まではっきり表現できます。</p>
+    <p>解像度と似た言葉に<strong>アスペクト比</strong>があります。アスペクト比は横と縦の比率（形）のことで、1920 × 1080 も 3840 × 2160 も、形は同じ 16:9 です。</p>
+
+    <h2 id="list">主な解像度の一覧</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>呼び方</th><th>解像度</th><th>画素数</th><th>倍率</th></tr></thead>
+        <tbody>
+          <tr><td>HD（720p）</td><td class="num">1280 × 720</td><td class="num">約92万</td><td class="num">0.44倍</td></tr>
+          <tr><td>フルHD（1080p）</td><td class="num">1920 × 1080</td><td class="num">約207万</td><td class="num">1倍</td></tr>
+          <tr><td>WQHD（1440p）</td><td class="num">2560 × 1440</td><td class="num">約369万</td><td class="num">1.78倍</td></tr>
+          <tr><td>4K UHD（2160p）</td><td class="num">3840 × 2160</td><td class="num">約829万</td><td class="num">4倍</td></tr>
+          <tr><td>DCI 4K（映画）</td><td class="num">4096 × 2160</td><td class="num">約885万</td><td class="num">4.27倍</td></tr>
+          <tr><td>8K UHD</td><td class="num">7680 × 4320</td><td class="num">約3318万</td><td class="num">16倍</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「倍率」は、フルHD と比べた画素数の倍率です。いずれも横長の場合です。縦動画では幅と高さが入れ替わり、例えばフルHD は 1080 × 1920 になります。縦と横の違いは <a href="/articles/16-9-vs-9-16/">16:9と9:16の違い</a> で解説しています。</p>
+
+    <div class="cta">
+      <p>解像度とアスペクト比をすぐに計算<small>幅と高さを入れると、比率や画素数（メガピクセル）も表示されます</small></p>
+      <a href="/?w=3840&amp;h=2160">3840 × 2160 で開く</a>
+    </div>
+
+    <h2 id="compare">4K とフルHD はどれくらい違う？</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 200 116" role="img" aria-label="4K とフルHD の大きさの比較" style="width:220px">
+        <rect x="2" y="2" width="192" height="108" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+        <line x1="98" y1="2" x2="98" y2="110" stroke="rgba(255,255,255,.15)"/><line x1="2" y1="56" x2="194" y2="56" stroke="rgba(255,255,255,.15)"/>
+        <rect x="2" y="2" width="96" height="54" rx="4" fill="rgba(10,132,255,.2)" stroke="#0a84ff" stroke-width="2"/>
+        <text x="50" y="33" fill="#f2f2f5" font-size="11" text-anchor="middle" font-family="sans-serif">フルHD</text>
+        <text x="146" y="88" fill="rgba(255,255,255,.7)" font-size="11" text-anchor="middle" font-family="sans-serif">4K</text>
+      </svg>
+      <figcaption>
+        <p>4K（3840 × 2160）は、横も縦もフルHD のちょうど2倍です。そのため面積（画素数）は <strong>4倍</strong> になり、フルHD の画面が4枚分入る大きさです。</p>
+      </figcaption>
+    </figure>
+    <p>ただし、画素数が4倍でも、見た目が4倍きれいになるわけではありません。違いがわかるかどうかは、<strong>画面の大きさと見る距離</strong>で変わります。</p>
+    <ul>
+      <li><strong>スマホ</strong>：画面が小さいため、フルHD と 4K の違いはほとんどわかりません。</li>
+      <li><strong>パソコンのモニター</strong>：大きめのモニターに近づいて見ると、違いがわかることがあります。</li>
+      <li><strong>大型テレビ</strong>：画面が大きいほど、4K のきめ細かさがわかりやすくなります。</li>
+    </ul>
+    <p>一方で、4K はファイルサイズが大きく、編集するパソコンにも高い性能が必要です。YouTube の推奨ビットレートで比べても、フルHD（30fps）は約 8 Mbps、4K（30fps）は 35〜45 Mbps と大きく違います。</p>
+
+    <h2 id="names">「1080p」「2K」などの呼び方</h2>
+    <h3>「p」と「i」の意味</h3>
+    <p>「1080p」の数字は縦の画素数、「p」は<strong>プログレッシブ</strong>（1コマを一度に全部表示する方式）を表します。「1080i」の「i」は<strong>インターレース</strong>（1コマを半分ずつ交互に表示する方式）で、主に放送で使われてきました。ネット向けの動画は、ほぼすべてプログレッシブです。</p>
+    <h3>「2K」はいくつ？</h3>
+    <p>2K はもともと映画で使われる横幅約2000画素（2048 × 1080 など）の解像度を指します。ただし、パソコンのモニターなどでは 2560 × 1440（WQHD）を「2K」と呼ぶこともあり、意味があいまいな言葉です。設定するときは、呼び方ではなく実際の数字で確認しましょう。</p>
+    <h3>「4K」も2種類ある</h3>
+    <p>テレビや YouTube で使われる 4K は <strong>3840 × 2160（UHD）</strong>、映画やシネマカメラで使われる 4K は <strong>4096 × 2160（DCI 4K）</strong>です。比率が少し違うため、DCI 4K の映像を 16:9 の画面で見ると、上下に細い黒帯が入ります。</p>
+
+    <h2 id="choose">動画を作るときの選び方</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>目的</th><th>おすすめ</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube・SNS に出す</td><td>フルHD（1920 × 1080 / 1080 × 1920）</td></tr>
+          <tr><td>大きな画面で見てもらう作品</td><td>4K（3840 × 2160）</td></tr>
+          <tr><td>あとから切り抜きやズームをしたい</td><td>4K で撮影 → フルHD で書き出し</td></tr>
+          <tr><td>容量や編集の軽さを優先したい</td><td>フルHD、または HD</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>特におすすめなのが「<strong>4K で撮って、フルHD で書き出す</strong>」方法です。4K の素材はフルHD の画面に対して縦横2倍の余裕があるため、2倍まで拡大しても画質が落ちにくく、横動画から縦動画を切り出すこともできます。</p>
+    <p>反対に、フルHD で撮った素材を 4K で書き出しても、元にない細かさは増えません。<strong>書き出す解像度は、撮影した解像度以下</strong>にしておきましょう。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>720p はもう使わない方がいいですか？</summary>
+      <p>スマホで見るぶんには十分きれいですが、今はフルHD が標準になっています。特に理由がなければ、フルHD 以上で作るのがおすすめです。</p>
+    </details>
+    <details>
+      <summary>4K で撮るとスマホの容量がすぐいっぱいになります</summary>
+      <p>4K はフルHD の数倍の容量になります。切り抜きやズームをしない動画ならフルHD で撮る、撮った素材はこまめにパソコンや外付けの保存先に移す、といった工夫をしましょう。</p>
+    </details>
+    <details>
+      <summary>解像度を上げれば画質は必ず良くなりますか？</summary>
+      <p>必ずではありません。ピント、明るさ、ビットレート（1秒あたりのデータ量）なども画質に大きく影響します。解像度が高くても、ビットレートが低いとブロック状のノイズが目立つことがあります。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>Full HD・4K などのプリセット付き</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/16-9-vs-9-16/">16:9と9:16の違いとは？横動画・縦動画の使い分けと変換の注意点</a></li>
+      <li><a href="/articles/davinci-resolve-timeline-resolution/">DaVinci Resolveでタイムラインの解像度を変える方法</a></li>
+      <li><a href="/articles/cinemascope/">シネスコ（2.39:1）とは？映画っぽい比率の解像度と作り方</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

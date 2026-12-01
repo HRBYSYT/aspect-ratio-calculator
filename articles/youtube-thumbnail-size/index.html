@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>YouTubeサムネイルの最適なサイズは1280×720｜作り方と見やすくするコツ｜RatioKit</title>
+<meta name="description" content="YouTubeサムネイルの推奨サイズは1280×720（16:9）。最小の幅、ファイル形式、2MBの容量制限などの条件、右下の再生時間を避けるレイアウト、スマホで小さく表示されても見やすくするコツ、設定方法、ショートのサムネイルまで解説します。">
+<link rel="canonical" href="https://aspect.hrby.jp.net/articles/youtube-thumbnail-size/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="YouTubeサムネイルの最適なサイズ（1280×720）と作り方のコツ">
+<meta property="og:description" content="推奨サイズ1280×720（16:9）、容量などの条件、文字の配置、見やすいサムネイルを作るコツを解説。">
+<meta property="og:url" content="https://aspect.hrby.jp.net/articles/youtube-thumbnail-size/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aspect.hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aspect.hrby.jp.net/ogp.png">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "YouTubeサムネイルの最適なサイズ（1280×720）と作り方のコツ",
+      "description": "推奨サイズ1280×720（16:9）、容量などの条件、文字の配置、見やすいサムネイルを作るコツを解説。",
+      "image": "https://aspect.hrby.jp.net/ogp.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "RatioKit", "url": "https://aspect.hrby.jp.net/" },
+      "publisher": { "@type": "Organization", "name": "RatioKit" },
+      "mainEntityOfPage": "https://aspect.hrby.jp.net/articles/youtube-thumbnail-size/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "アスペクト比計算ツール", "item": "https://aspect.hrby.jp.net/" },
+        { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://aspect.hrby.jp.net/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "YouTubeサムネイルのサイズ" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">RatioKit</a>
+    <nav aria-label="メイン">
+      <a href="/">計算ツール</a>
+      <a href="/articles/">記事一覧</a>
+    </nav>
+  </header>
+
+  <ol class="crumbs" aria-label="パンくずリスト">
+    <li><a href="/">アスペクト比計算ツール</a></li>
+    <li><a href="/articles/">解説記事</a></li>
+    <li>YouTubeサムネイルのサイズ</li>
+  </ol>
+
+  <article>
+    <h1>YouTubeサムネイルの最適なサイズ（1280×720）と作り方のコツ</h1>
+    <p class="meta">公開日：2026年12月1日 ／ RatioKit 編集部</p>
+
+    <div class="summary">
+      <p class="summary-title">結論</p>
+      <ul>
+        <li>YouTube サムネイルの推奨サイズは <strong>1280 × 720（16:9）</strong>です。</li>
+        <li>幅は<strong>最低 640px</strong>、ファイルサイズは <strong>2MB 以下</strong>にします。</li>
+        <li>形式は <strong>JPG・PNG・GIF（静止画）</strong>が使えます。</li>
+        <li>右下には動画の長さが表示されるので、<strong>大事な文字を右下に置かない</strong>ようにします。</li>
+      </ul>
+    </div>
+
+    <p>サムネイルは、動画が再生されるかどうかを大きく左右する「動画の顔」です。サイズが合っていないと、余白が入ったり文字が切れたりして、せっかくのデザインが活かせません。この記事では、YouTube サムネイルの正しいサイズと、小さく表示されても見やすいサムネイルを作るコツを解説します。</p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#spec">サムネイルの推奨サイズと条件</a></li>
+        <li><a href="#why">なぜ 1280 × 720 なのか</a></li>
+        <li><a href="#layout">文字や顔を置く位置</a></li>
+        <li><a href="#tips">見やすいサムネイルを作るコツ</a></li>
+        <li><a href="#upload">サムネイルの設定方法</a></li>
+        <li><a href="#shorts">ショートのサムネイル</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="spec">サムネイルの推奨サイズと条件</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>推奨値・条件</th></tr></thead>
+        <tbody>
+          <tr><td>サイズ</td><td><b>1280 × 720</b></td></tr>
+          <tr><td>最小の幅</td><td>640px</td></tr>
+          <tr><td>アスペクト比</td><td>16:9</td></tr>
+          <tr><td>ファイル形式</td><td>JPG、PNG、GIF（アニメーションなし）</td></tr>
+          <tr><td>ファイルサイズ</td><td>2MB 以下</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">この記事は2026年12月時点の YouTube ヘルプの情報をもとにしています。条件は変わることがあるため、最新の情報は YouTube ヘルプでも確認してください。</div>
+
+    <h2 id="why">なぜ 1280 × 720 なのか</h2>
+    <p>YouTube の動画プレーヤーは 16:9 なので、サムネイルも 16:9 で作ると余白なく表示されます。16:9 の比率なら、1920 × 1080 などの大きなサイズでも問題ありませんが、ファイルサイズが 2MB を超えやすくなります。1280 × 720 は、画質と容量のバランスが良いサイズです。</p>
+    <p>16:9 以外の比率の画像をアップロードすると、上下や左右に黒い余白が入ったり、表示が切れたりすることがあります。</p>
+    <p>画像編集ソフトで作るときは、最初にキャンバスを 1280 × 720 にしておきましょう。動画から切り出した画像の比率が違う場合は、16:9 になるように切り抜いてから使います。</p>
+
+    <div class="cta">
+      <p>16:9 のサイズをすぐに計算<small>幅か高さを入れるだけで、16:9 のもう片方がわかります</small></p>
+      <a href="/?w=1280&amp;h=720">1280 × 720 で開く</a>
+    </div>
+
+    <h2 id="layout">文字や顔を置く位置</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 256 144" role="img" aria-label="サムネイルで避けたい右下の位置" style="width:256px">
+        <rect x="1" y="1" width="254" height="142" rx="8" fill="#141417" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        <rect x="14" y="14" width="150" height="116" rx="6" fill="rgba(10,132,255,.14)" stroke="#0a84ff" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="89" y="77" fill="#f2f2f5" font-size="12" text-anchor="middle" font-family="sans-serif">文字・顔</text>
+        <rect x="200" y="112" width="44" height="20" rx="4" fill="rgba(255,159,10,.45)"/>
+        <text x="222" y="126" fill="#f2f2f5" font-size="10" text-anchor="middle" font-family="sans-serif">12:34</text>
+      </svg>
+      <figcaption>
+        <p><span class="legend" style="background:rgba(255,159,10,.6)"></span>動画の長さが表示される位置</p>
+        <p>サムネイルの右下には、動画の長さ（再生時間）が重なって表示されます。タイトル文字やロゴ、人物の顔はここを避けて配置しましょう。</p>
+      </figcaption>
+    </figure>
+    <p>また、再生途中の動画では、サムネイルの下側に赤い進行バーが表示されます。下端ぎりぎりに文字を置くのも避けた方が安心です。</p>
+
+    <h2 id="tips">見やすいサムネイルを作るコツ</h2>
+    <p>サムネイルは、スマホではかなり小さく表示されます。1280 × 720 で作っても、実際に見られるのは幅 150〜400px 程度ということも珍しくありません。</p>
+    <ul>
+      <li><strong>文字は大きく、少なく</strong>：小さな画面でも読めるように、文字は短い言葉に絞って大きく入れます。</li>
+      <li><strong>縁取りや影を付ける</strong>：背景と文字の色が近いと読みにくくなります。白文字に黒い縁取りなど、はっきりした組み合わせにしましょう。</li>
+      <li><strong>顔や主役を大きく</strong>：人の顔や表情は小さくても目に入りやすい要素です。</li>
+      <li><strong>縮小して確認する</strong>：完成したら、画像を小さく縮小して見て、文字が読めるか、何の動画かわかるかを確認しましょう。</li>
+      <li><strong>タイトルと同じ言葉を繰り返さない</strong>：サムネイルとタイトルは並んで表示されるので、別の情報を入れると伝わる内容が増えます。</li>
+    </ul>
+
+    <h2 id="upload">サムネイルの設定方法</h2>
+    <ol>
+      <li>YouTube Studio で、サムネイルを設定したい動画の「詳細」を開きます。</li>
+      <li>「サムネイル」の項目で、画像をアップロードします。</li>
+      <li>「保存」をクリックします。</li>
+    </ol>
+    <p>自分で作った画像をサムネイルに使うには、アカウントの<strong>電話番号による確認</strong>が必要です。アップロードのボタンが表示されないときは、YouTube Studio の設定からアカウントの確認状況を見てみましょう。</p>
+    <p>YouTube Studio には、複数のサムネイルを比べて効果の高いものを選べる機能もあります（使える機能はアカウントによって異なります）。</p>
+
+    <h2 id="shorts">ショートのサムネイル</h2>
+    <p>ショートは縦長の動画なので、通常の 16:9 のサムネイルとは扱いが違います。YouTube アプリからショートをアップロードするときは、動画の中から好きな場面を選んでサムネイルにできます。目立つ場面を選べるように、動画の中にタイトル文字が入った場面を作っておくのも一つの方法です。</p>
+    <p>ショート動画そのもののサイズは <a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定</a> で解説しています。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <details>
+      <summary>1920 × 1080 で作ってもいいですか？</summary>
+      <p>16:9 なので使えます。ただしファイルサイズが 2MB を超えるとアップロードできないため、JPG で保存する、画質を少し下げるなどして容量を抑えましょう。</p>
+    </details>
+    <details>
+      <summary>サムネイルがぼやけて見えるのはなぜですか？</summary>
+      <p>幅が小さい画像を使っているか、保存時に強く圧縮されている可能性があります。1280 × 720 で作り、2MB を超えない範囲で画質を高めに保存しましょう。</p>
+    </details>
+    <details>
+      <summary>サムネイルをあとから変更できますか？</summary>
+      <p>できます。YouTube Studio の動画の「詳細」から、いつでも新しい画像に差し替えられます。</p>
+    </details>
+
+    <div class="cta">
+      <p>ほかの解像度も計算してみる<small>YouTube・Instagram・TikTok 向けのプリセット付き</small></p>
+      <a href="/">計算ツールを開く</a>
+    </div>
+
+    <h2 id="related">関連記事</h2>
+    <ul>
+      <li><a href="/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定【2026年版】</a></li>
+      <li><a href="/articles/resolution-basics/">4K・フルHD・HDの違いとは？解像度の基本をわかりやすく解説</a></li>
+      <li><a href="/articles/x-twitter-sizes/">X（旧Twitter）の画像・動画サイズまとめ【2026年版】</a></li>
+    </ul>
+
+    <h2 id="sources">参考</h2>
+    <ul class="sources">
+      <li><a href="https://support.google.com/youtube/answer/72431?hl=ja" target="_blank" rel="noopener">YouTube ヘルプ：動画のサムネイルを追加する</a></li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="/#privacy">プライバシーポリシー</a>
+      <a href="/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
