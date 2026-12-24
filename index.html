@@ -954,8 +954,9 @@
     tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(); } });
   });
 
-  // URL パラメータ（例：?w=1080&h=1920）で初期値を指定 — 解説記事からのリンク用
-  const qs = new URLSearchParams(location.search);
+  // URL の #w=1080&h=1920 で初期値を指定 — 解説記事からのリンク用。
+  // ? だと Google に別ページとして扱われるため # を使う。旧形式の ?w=&h= も読み取る
+  const qs = new URLSearchParams(location.hash.includes('w=') ? location.hash.slice(1) : location.search);
   const qw = parse(qs.get('w')), qh = parse(qs.get('h'));
   if (qw && qh) { state.w = Math.round(qw); state.h = Math.round(qh); ratioFromDims(); }
 
